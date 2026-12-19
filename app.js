@@ -104,6 +104,33 @@ async function ghPut(data, sha, msg) {
   if (!r.ok) { const e = new Error(r.status === 401 || r.status === 403 ? '令牌无权写入' : 'GitHub ' + r.status); e.status = r.status; throw e }
   return (await r.json()).content.sha;
 }
+/* ---------- encrypted key vault (data/vault.json): one passphrase unlocks all keys on any device ---------- */
+const VAPI = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/data/vault.json`;
+const SECRET_KEYS = { github: 'trip.token', gemini: 'trip.geminiKey', claude: 'trip.claudeKey' };
+const SECRET_ZH = { github: 'GitHub 令牌', gemini: 'Gemini 密钥', claude: 'Claude 密钥' };
+let vaultMeta = null, vaultSha = null;
+const u8b64 = u => { let s = ''; u.forEach(c => s += String.fromCharCode(c)); return btoa(s) };
+const b64u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pw, salt, iter) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']) }
+async function vaultSeal(pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000, k = await deriveKey(pw, salt, iter);
+  const payload = {}; for (const [n, lk] of Object.entries(SECRET_KEYS)) if (LS.raw(lk)) payload[n] = LS.raw(lk);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(payload))));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter, salt: u8b64(salt), iv: u8b64(iv), ct: u8b64(ct), keys: Object.keys(payload), updated: new Date().toISOString() };
+}
+async function vaultOpen(v, pw) { const k = await deriveKey(pw, b64u8(v.salt), v.iter); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(v.iv) }, k, b64u8(v.ct)); return JSON.parse(new TextDecoder().decode(pt)) }
+async function vaultFetch() {
+  try { const h = { Accept: 'application/vnd.github+json' }; if (token()) h.Authorization = 'Bearer ' + token();
+    const r = await fetch(VAPI + '?ref=' + GH.branch + '&t=' + Date.now(), { headers: h, cache: 'no-store' });
+    if (r.status === 404) { vaultMeta = null; vaultSha = null; return null } if (!r.ok) return vaultMeta;
+    const j = await r.json(); vaultSha = j.sha; vaultMeta = JSON.parse(b64dec(j.content)); return vaultMeta } catch { return vaultMeta }
+}
+async function vaultUpload(pw) {
+  const v = await vaultSeal(pw); await vaultFetch();
+  const r = await fetch(VAPI, { method: 'PUT', headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ message: '更新加密密钥库', content: b64enc(JSON.stringify(v, null, 1) + '\n'), sha: vaultSha || undefined, branch: GH.branch }) });
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'GitHub 令牌无权写入' : 'GitHub ' + r.status);
+  vaultSha = (await r.json()).content.sha; vaultMeta = v; return v;
+}
 async function sync() {
   if (syncing) { again = true; return }
   syncing = true; renderSync();
@@ -133,7 +160,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 function renderSync() {
   const s = $('sync'), t = $('syncTxt');
   if (syncing && syncState === 'init') { s.className = 'wait'; t.textContent = '读取中…'; return }
-  if (syncState === 'notoken') { s.className = 'wait'; t.textContent = dirty ? '只存在本机 · 去设置填令牌' : '只读'; return }
+  if (syncState === 'notoken' || (!token() && !syncing)) { s.className = 'wait'; t.textContent = vaultMeta ? '点此解锁' : dirty ? '只存在本机 · 去设置填令牌' : '只读'; return }
   if (syncState === 'off') { s.className = 'off'; t.textContent = dirty ? '离线 · 已存本机，稍后上传' : '离线'; return }
   if (dirty) { s.className = 'wait'; t.textContent = '上传中…'; return }
   if (syncing) { s.className = 'wait'; t.textContent = '同步中…'; return }
@@ -338,6 +365,15 @@ function renderSum() {
 }
 
 /* ---------- render: settings ---------- */
+function vaultHTML() {
+  const have = Object.entries(SECRET_KEYS).filter(([, lk]) => LS.raw(lk)).map(([n]) => SECRET_ZH[n]);
+  const info = vaultMeta ? `仓库里已有加密密钥（${(vaultMeta.keys || []).map(k => SECRET_ZH[k] || k).join('、')}），${esc(String(vaultMeta.updated || '').slice(0, 10))} 更新。` : '仓库里还没有加密密钥。';
+  const unlock = vaultMeta ? `<label class="f"><span>在新手机上：输入通行密码，恢复所有密钥</span><input class="in" id="vPw" type="password" autocomplete="current-password" placeholder="通行密码"></label><div class="btns" style="margin-top:0"><button class="btn sm pri" id="vOpen">恢复密钥</button></div>` : '';
+  const seal = token() ? `<label class="f"><span>${vaultMeta ? '更新' : '设置'}通行密码，把这台手机上的密钥（${have.join('、') || '无'}）加密存进仓库</span><input class="in" id="vNew" type="password" autocomplete="new-password" placeholder="至少 10 个字符，别用生日"><input class="in" id="vNew2" type="password" autocomplete="new-password" placeholder="再输一次" style="margin-top:8px"></label><div class="btns" style="margin-top:0"><button class="btn sm" id="vSeal">加密并保存到仓库</button></div>`
+    : `<div class="note">要先在下面填好 GitHub 令牌，才能把密钥加密存进仓库。</div>`;
+  return `<div class="note" style="margin-top:0">密钥用你的通行密码加密（AES-256）后存在仓库的 data/vault.json 里。仓库是公开的，但没有密码只能看到乱码。换手机时输入一次通行密码，GitHub 令牌和 Gemini 密钥都会自动恢复。忘了密码也没关系，重新生成密钥再设一次就行。</div>
+  <div class="note"><b>${info}</b></div>${unlock}${seal}<div class="note" id="vMsg"></div>`;
+}
 function renderSet() {
   const c = cfg(), site = `https://${GH.owner.toLowerCase()}.github.io/${GH.repo}/`;
   $('setv').innerHTML = `<div class="sethead"><button class="btn sm" id="setBack">‹ 返回</button><b>设置</b></div><div class="card"><label class="f"><span>旅行名称</span><input class="in" id="sTrip" value="${esc(c.trip)}"></label>
@@ -349,6 +385,7 @@ function renderSet() {
   <div class="btns"><button class="btn sm" id="fetchRate">联网更新汇率</button></div>
   <label class="f"><span>人民币怎么折算</span><div class="seg" id="sMode"><button data-m="each" aria-pressed="${c.rateMode !== 'current'}">每笔用记账时的汇率</button><button data-m="current" aria-pressed="${c.rateMode === 'current'}">全部用上面的汇率</button></div></label></div>
   <div class="btns"><button class="btn pri" id="saveSet">保存设置</button></div>
+  <h2>换手机也能用</h2><div class="card" id="vaultCard">${vaultHTML()}</div>
   <h2>数据保存在 GitHub</h2><div class="card">所有行程和账目都存在仓库 <a href="https://github.com/${GH.owner}/${GH.repo}/blob/main/${GH.path}" target="_blank" rel="noopener">${GH.repo}/${GH.path}</a> 里，每次保存是一次提交，<a href="https://github.com/${GH.owner}/${GH.repo}/commits/main/${GH.path}" target="_blank" rel="noopener">历史记录</a>都能找回。没网时先存在本机，联网后自动上传。
   <label class="f"><span>GitHub 访问令牌（只存在这台设备上）</span><input class="in" id="sTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${token() ? '已填写 · 留空则不改' : 'github_pat_…'}"></label>
   <div class="note">在 GitHub → Settings → Developer settings → Fine-grained tokens 新建：Repository access 只选 ${GH.repo}，Permissions 里 Contents 选 Read and write。</div>
@@ -395,6 +432,7 @@ function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderS
 
 /* ---------- events: tabs + plan ---------- */
 let prevTab = 'plan';
+$('sync').onclick = () => { if (!token()) { if (ui.tab !== 'set') { prevTab = ui.tab; setTab('set') } setTimeout(() => ($('vPw') || $('sTok'))?.scrollIntoView({ block: 'center' }), 50) } };
 $('gear').onclick = () => { if (ui.tab !== 'set') { prevTab = ui.tab; setTab('set') } else setTab(prevTab) };
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab) });
 $('planMode').addEventListener('click', e => { const b = e.target.closest('[data-pm]'); if (b) { ui.pm = b.dataset.pm; renderPlan() } });
@@ -736,11 +774,16 @@ $('setv').addEventListener('click', async e => {
   if (b.id === 'clrTok') { LS.setRaw('trip.token', ''); renderSet(); renderSync(); return }
   if (b.id === 'saveKey') { const v = $('sKey').value.trim(); if (v) LS.setRaw('trip.claudeKey', v); toast(v ? '已保存在本机' : '没有改动'); renderSet(); return }
   if (b.id === 'clrKey') { LS.setRaw('trip.claudeKey', ''); renderSet(); return }
+  if (b.id === 'vOpen') { const pw = $('vPw').value; if (!pw) return; $('vMsg').textContent = '解锁中…';
+    try { await vaultFetch(); const sec = await vaultOpen(vaultMeta, pw); for (const [n, lk] of Object.entries(SECRET_KEYS)) if (sec[n]) LS.setRaw(lk, sec[n]);
+      syncState = 'ok'; renderSet(); toast('✓ 已恢复：' + Object.keys(sec).map(k => SECRET_ZH[k]).join('、')); sync() } catch { $('vMsg').textContent = '✗ 通行密码不对' } return }
+  if (b.id === 'vSeal') { const a = $('vNew').value, c2 = $('vNew2').value; if (a.length < 10) { $('vMsg').textContent = '通行密码至少 10 个字符'; return } if (a !== c2) { $('vMsg').textContent = '两次输入不一样'; return }
+    $('vMsg').textContent = '加密并上传中…'; try { const v = await vaultUpload(a); renderSet(); toast('✓ 已加密保存：' + v.keys.map(k => SECRET_ZH[k]).join('、')) } catch (err) { $('vMsg').textContent = '✗ ' + (err.message || err) } return }
   if (b.id === 'clrGem') { LS.setRaw('trip.geminiKey', ''); renderSet(); return }
   if (b.id === 'saveGem') { const v = $('sGem').value.trim(); if (v) LS.setRaw('trip.geminiKey', v); $('sGem').value = ''; if (!LS.raw('trip.geminiKey')) { $('gemMsg').textContent = '请先粘贴密钥'; return } $('gemMsg').textContent = '测试中…';
     try { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': LS.raw('trip.geminiKey') } }); if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? '密钥无效' : '无法连接（' + r.status + '）');
       const j = await r.json(); const names = (j.models || []).map(m => m.name.replace('models/', '')); const ok = GEMINI_MODELS.find(m => names.includes(m));
-      renderSet(); $('gemMsg').textContent = ok ? '✓ 可以用了（模型 ' + ok + '），在「记一笔」里点「拍照识别」' : '✓ 密钥有效，但没找到预期的模型，识别时会自动尝试' } catch (err) { renderSet(); $('gemMsg').textContent = '✗ ' + (err.message || err) } return }
+      renderSet(); $('gemMsg').textContent = (ok ? '✓ 可以用了（模型 ' + ok + '）' : '✓ 密钥有效') + (vaultMeta || token() ? '。想换手机也能用，在上面「换手机也能用」里加密保存一次' : '') } catch (err) { renderSet(); $('gemMsg').textContent = '✗ ' + (err.message || err) } return }
   if (b.id === 'dlJson') { download(JSON.stringify(S, null, 1), '旅行备份-' + today() + '.json', 'application/json'); return }
   if (b.id === 'dlCsv') { const P = cfg().people, q = s => '"' + String(s).replace(/"/g, '""') + '"';
     const rows = [['日期', '名称', '币种', '金额', '汇率', '人民币', '付款人', ...P.map(p => p.name + '(原币)'), ...P.map(p => p.name + '(人民币)')].map(q).join(',')];
@@ -872,5 +915,6 @@ document.addEventListener('click', e => { if (e.target.closest('.maplibregl-popu
   render();
   if (dr && dr.id) openExpense(dr, dr._new);
   sync();
+  vaultFetch().then(() => { renderSync(); if (ui.tab === 'set' && !document.activeElement?.closest?.('#setv')) renderSet() });
 })();
 })();
