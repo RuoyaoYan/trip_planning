@@ -2,12 +2,13 @@
  "v": 1,
  "kdf": "PBKDF2-SHA256",
  "iter": 600000,
- "salt": "44f6SuWTmibstiddJEi2mg==",
- "iv": "oVkmQsN12Mc7OjmA",
- "ct": "ZRbPCukqf0K7N3WyhmYF+h2NQlkdmle4fsbrGgRVlIpaw0WUT0p8t5Hgw+WygnRB2UvOM2k9FVhbrRq8ki/6j1nb5R5lywkoMKGTOkuphnx2hirGhQWTAyx9hFkuHug4p3Qg5uuoS69PKajw5d8Ho8qfDTRtWDNcioe/vWaTv8wkIB+iRgaWoprjZOjpEwe2QzszU08IUte2hl1x/tolnr37JXaYlrl3g5iEPZ2+LaYrDLg1+88/wc/p1Q==",
+ "salt": "WHKSHRtEUlyk01/L70HgGw==",
+ "iv": "PNGAuDvEPnMz7VEL",
+ "ct": "puqnDL0r+EXHcXCFMnKM7Dxx8sx36+EelWoc/TCGiAK8yB2+2/91qwq2LA6ig00wtD9Oloq8EtUVIevVID0etTF/4nlrko0cXOKoz87GBS9Ruwd7jNTQnFU0k31c9iKiVPWQWTp3MnSotxqcunbAypx7Ww12kk5cCjd/qdmX/tjTFpivVcmPcu23WKUa9UqIzuMDoMbD7/GaZT178wdxX4JGJZV4utWcu/nIfrou1VvpN8NEE1sJBI9eXL4LuxduGEzT+Ogw6udUZCT1v8eXD6SIzTeihX1trUm4aPzH1Yd4zLYItwndzvtI5EbhCMyjGrtblH/8XqzMvKKC",
  "keys": [
   "github",
+  "gemini",
   "claude"
  ],
- "updated": "2026-12-19T12:08:30.011Z"
+ "updated": "2026-12-19T12:10:57.782Z"
 }
