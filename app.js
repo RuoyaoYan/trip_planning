@@ -35,6 +35,32 @@ const gnav = p => p && p.lat != null ? `https://www.google.com/maps/dir/?api=1&d
 function toast(t, ms = 2200) { const el = $('toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hide'), ms) }
 function km(a, b) { const R = 6371, r = x => x * Math.PI / 180; const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)) }
 
+/* ---------- line icons (24px grid, currentColor) ---------- */
+const IP = {
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  map: '<path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2Z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.4-.3 4.4 1.2 5 4.3"/>',
+  bed: '<path d="M3 18V7M3 13h18v5M21 18v-3.5a3 3 0 0 0-3-3h-7v1.5"/><circle cx="7" cy="10.5" r="1.8"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>',
+  clip: '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5h6v3H9z"/><path d="M8.5 12h7M8.5 16h4"/>',
+  camera: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4Z"/><circle cx="12" cy="13.3" r="3.3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  ticket: '<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+  pin: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+  star: '<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7Z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+  plane: '<path d="M10.5 20.5 12 15l-6.5 1L4 14.5l7-3.5V5a1.5 1.5 0 0 1 3 0v6l7 3.5-1.5 1.5-6.5-1 1.5 5.5Z"/>',
+  train: '<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-1.5 1.5M15 20l1.5 1.5M9 13.5h.01M15 13.5h.01"/>',
+  bus: '<rect x="4.5" y="4" width="15" height="13" rx="2.5"/><path d="M4.5 11h15M8 17v2.5M16 17v2.5"/>',
+  ship: '<path d="M4 15h16l-2 4.5H6Z"/><path d="M7 15V9h10v6M12 4v5"/>',
+  sight: '<path d="M4 20h16M5.5 20V10M18.5 20V10M9 20v-7M15 20v-7M3.5 10 12 4.5 20.5 10Z"/>',
+  food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16.5 21V3c-2 1.5-3 4-3 7h3"/>',
+  cafe: '<path d="M4.5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Z"/><path d="M16.5 11h1.5a2 2 0 0 1 0 4h-1.5M8 3.5v2.5M11.5 3.5v2.5"/>',
+  dot: '<circle cx="12" cy="12" r="3.5"/>'
+};
+const I = (n, cls = '') => `<svg class="ic-svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n] || IP.dot}</svg>`;
+
 /* ---------- default + imported data ---------- */
 const SEED = {
   version: 1,
@@ -120,10 +146,10 @@ const dayNo = d => days().indexOf(d) + 1;
 const pname = id => (cfg().people.find(p => p.id === id) || { name: '?' }).name;
 const whoTxt = w => !w || !w.length || w.length >= cfg().people.length ? '全员' : w.map(pname).join('、');
 const TYPES = {
-  sight: { zh: '景点', ic: '🏛', c: 'var(--t-sight)' }, food: { zh: '餐厅', ic: '🍽', c: 'var(--t-food)' }, cafe: { zh: '咖啡', ic: '☕', c: 'var(--t-cafe)' },
-  move: { zh: '交通', ic: '🚆', c: 'var(--t-move)' }, other: { zh: '其他', ic: '📌', c: 'var(--t-other)' }
+  sight: { zh: '景点', ic: I('sight'), c: 'var(--t-sight)' }, food: { zh: '餐厅', ic: I('food'), c: 'var(--t-food)' }, cafe: { zh: '咖啡', ic: I('cafe'), c: 'var(--t-cafe)' },
+  move: { zh: '交通', ic: I('train'), c: 'var(--t-move)' }, other: { zh: '其他', ic: I('pin'), c: 'var(--t-other)' }
 };
-const TK = { flight: { zh: '航班', ic: '✈️' }, train: { zh: '火车', ic: '🚆' }, bus: { zh: '大巴', ic: '🚌' }, ferry: { zh: '轮渡', ic: '⛴' }, other: { zh: '其他', ic: '🎫' } };
+const TK = { flight: { zh: '航班', ic: I('plane') }, train: { zh: '火车', ic: I('train') }, bus: { zh: '大巴', ic: I('bus') }, ferry: { zh: '轮渡', ic: I('ship') }, other: { zh: '其他', ic: I('ticket') } };
 const stayOn = d => live('stays').find(s => s.from <= d && d < s.to);
 function dayItems(d) {
   const a = live('plans').filter(p => p.date === d).map(p => ({ k: 'plan', o: p, t: p.anytime ? '' : (p.start || '') }));
@@ -181,30 +207,30 @@ function renderNextUp() {
   if (!nx) { $('nextUp').innerHTML = `<div class="nu"><div class="k"><span>${esc(c.trip)}</span><em>${esc(badge)}</em></div><div class="nm">${esc(md(c.start))} – ${esc(md(c.end))} · ${days().length - 1} 晚</div><div class="ad">还没有接下来的安排，点下面「＋ 活动」开始规划</div></div>`; return }
   const hm = nx.time.match(/^(\d+):(\d+)$/);
   $('nextUp').innerHTML = `<div class="nu"><div class="k"><span>${now < startTs ? '第一站' : '下一站'}</span><em>${esc(badge)}</em></div>
-  <div class="tm num">${esc(nx.ic)} ${hm ? esc(nx.time) : '全天'}<small>第${dayNo(nx.date)}天 · ${esc(mdz(nx.date))}</small></div>
-  <div class="nm">${esc(nx.title)}</div>${nx.sub ? `<div class="ad">${esc(nx.sub)}</div>` : ''}<div class="ad">👥 ${esc(whoTxt(nx.who))}</div>
+  <div class="tm num">${nx.ic} ${hm ? esc(nx.time) : '全天'}<small>第${dayNo(nx.date)}天 · ${esc(mdz(nx.date))}</small></div>
+  <div class="nm">${esc(nx.title)}</div>${nx.sub ? `<div class="ad">${esc(nx.sub)}</div>` : ''}<div class="ad">${I('user','sm')}${esc(whoTxt(nx.who))}</div>
   ${nx.place && (nx.place.lat != null || nx.place.address) ? `<div class="btns"><a class="btn" href="${esc(gnav(nx.place))}" target="_blank" rel="noopener">谷歌地图导航</a><button class="btn" data-mapday="${esc(nx.date)}">在地图上看</button></div>` : ''}</div>`;
 }
 function renderStrip() {
   const ds = days();
   $('dayStrip').innerHTML = ds.map((d, i) => `<button class="dchip${dayItems(d).length ? ' dot' : ''}" data-day="${d}" aria-pressed="${d === ui.day}"><b>第${i + 1}天</b><span>${esc(md(d))} ${WK[parseD(d).getDay()]}</span></button>`).join('');
-  const el = $('dayStrip').querySelector('[aria-pressed=true]'); if (el) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const el = $('dayStrip').querySelector('[aria-pressed=true]'); if (el) { const st = $('dayStrip'); st.scrollLeft = el.offsetLeft - st.clientWidth / 2 + el.clientWidth / 2 }
 }
 function itemHTML(x) {
   if (x.k === 'ticket') { const t = x.o, k = TK[t.kind] || TK.other;
-    return `<div class="it" style="--tc:var(--t-move)"><button class="h" data-edit-ticket="${esc(t.id)}"><span class="ic">${k.ic}</span><span class="l"><div class="t">${esc(t.from || '?')} → ${esc(t.to || '?')}</div><div class="m num">${esc(t.dep || '')}${t.arr ? ' – ' + esc(t.arr) + (t.arrOffset ? ' (+' + t.arrOffset + ')' : '') : ''} · ${esc([k.zh, t.carrier, t.number].filter(Boolean).join(' '))}${t.seat ? ' · 座位 ' + esc(t.seat) : ''}</div><div class="m">👥 ${esc(whoTxt(t.who))} · ${t.booked ? '<span class="pos">已订</span>' : '<span style="color:var(--warn)">未订</span>'}${t.conf ? ' · 确认号 ' + esc(t.conf) : ''}</div></span></button>
+    return `<div class="it" style="--tc:var(--t-move)"><button class="h" data-edit-ticket="${esc(t.id)}"><span class="ic">${k.ic}</span><span class="l"><div class="t">${esc(t.from || '?')} → ${esc(t.to || '?')}</div><div class="m num">${esc(t.dep || '')}${t.arr ? ' – ' + esc(t.arr) + (t.arrOffset ? ' (+' + t.arrOffset + ')' : '') : ''} · ${esc([k.zh, t.carrier, t.number].filter(Boolean).join(' '))}${t.seat ? ' · 座位 ' + esc(t.seat) : ''}</div><div class="m">${I('user','sm')}${esc(whoTxt(t.who))} · ${t.booked ? '<span class="pos">已订</span>' : '<span style="color:var(--warn)">未订</span>'}${t.conf ? ' · 确认号 ' + esc(t.conf) : ''}</div></span></button>
     <div class="acts"><button class="btn" data-exp-ticket="${esc(t.id)}">＋记一笔</button>${t.number ? `<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(t.number + ' ' + t.date)}" target="_blank" rel="noopener">查看状态</a>` : ''}</div></div>` }
   const p = x.o, ty = TYPES[p.type] || TYPES.other, pl = p.place || {};
-  return `<div class="it" style="--tc:${ty.c}"><button class="h" data-edit-plan="${esc(p.id)}"><span class="ic">${ty.ic}</span><span class="l"><div class="t">${esc(p.title || pl.name || '未命名')}</div><div class="m num">${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? ' – ' + esc(p.end) : '')}${pl.address ? ' · ' + esc(pl.address) : ''}</div><div class="m">👥 ${esc(whoTxt(p.who))}</div>${p.note ? `<div class="nt">${esc(p.note)}</div>` : ''}</span></button>
+  return `<div class="it" style="--tc:${ty.c}"><button class="h" data-edit-plan="${esc(p.id)}"><span class="ic">${ty.ic}</span><span class="l"><div class="t">${esc(p.title || pl.name || '未命名')}</div><div class="m num">${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? ' – ' + esc(p.end) : '')}${pl.address ? ' · ' + esc(pl.address) : ''}</div><div class="m">${I('user','sm')}${esc(whoTxt(p.who))}</div>${p.note ? `<div class="nt">${esc(p.note)}</div>` : ''}</span></button>
   <div class="acts">${pl.lat != null || pl.address ? `<a class="btn" href="${esc(gmaps({ ...pl, name: pl.name || p.title }))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a>` : ''}${pl.lat != null ? `<button class="btn" data-mapfocus="${esc(p.id)}">在地图看</button>` : ''}<button class="btn" data-exp-plan="${esc(p.id)}">＋记一笔</button></div></div>`;
 }
 function hopHTML(a, b) { const key = `${a.lat.toFixed(4)},${a.lng.toFixed(4)};${b.lat.toFixed(4)},${b.lng.toFixed(4)}`; return `<div class="hop" data-hop="${key}">${esc(hopText(key, a, b))}</div>` }
 const hopCache = LS.get('trip.hops', {});
 function hopText(key, a, b) {
   const d = km(a, b);
-  if (d < 1.3) return `🚶 步行约 ${Math.max(1, Math.round(d * 1.3 / 4.8 * 60))} 分钟 · ${(d * 1000).toFixed(0)} 米`;
-  const h = hopCache[key]; if (h) return `🚗 开车约 ${fmtMin(h[0])} · ${h[1].toFixed(1)} 公里`;
-  queueHop(key, a, b); return `🚗 约 ${d.toFixed(1)} 公里（直线）`;
+  if (d < 1.3) return `步行约 ${Math.max(1, Math.round(d * 1.3 / 4.8 * 60))} 分钟 · ${(d * 1000).toFixed(0)} 米`;
+  const h = hopCache[key]; if (h) return `开车约 ${fmtMin(h[0])} · ${h[1].toFixed(1)} 公里`;
+  queueHop(key, a, b); return `约 ${d.toFixed(1)} 公里（直线）`;
 }
 const fmtMin = s => { const m = Math.round(s / 60); return m < 60 ? m + ' 分钟' : Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分' };
 const hopQ = new Map(); let hopBusy = false;
@@ -217,33 +243,72 @@ async function runHops() {
   hopBusy = false;
 }
 function locOf(x) { if (x.k === 'plan' && x.o.place && x.o.place.lat != null) return x.o.place; return null }
+const HOUR = 56;
+const toMin = hm => { if (!hm) return null; const [h, m] = hm.split(':').map(Number); return h * 60 + (m || 0) };
+const hm = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+function calEvents(d) {
+  const ev = [];
+  for (const p of live('plans').filter(p => p.date === d && !p.anytime && p.start)) { const s = toMin(p.start); let e = toMin(p.end); if (e == null || e <= s) e = s + 60; ev.push({ k: 'plan', o: p, s, e }) }
+  for (const t of live('tickets').filter(t => t.date === d && t.dep)) { const s = toMin(t.dep); let e = t.arrOffset ? 24 * 60 : toMin(t.arr); if (e == null || e <= s) e = s + 60; ev.push({ k: 'ticket', o: t, s, e }) }
+  ev.sort((a, b) => a.s - b.s || b.e - a.e);
+  // lanes for overlaps
+  let cluster = [], clEnd = -1; const lanesEnd = [];
+  const flush = () => { const n = Math.max(1, ...cluster.map(x => x.lane + 1)); cluster.forEach(x => x.n = n); cluster = []; lanesEnd.length = 0 };
+  for (const x of ev) { if (x.s >= clEnd && cluster.length) flush(); let l = lanesEnd.findIndex(end => end <= x.s); if (l < 0) l = lanesEnd.length; lanesEnd[l] = x.e; x.lane = l; cluster.push(x); clEnd = Math.max(clEnd, x.e) }
+  if (cluster.length) flush();
+  return ev;
+}
+function evHTML(x, top, h) {
+  const isP = x.k === 'plan', o = x.o, ty = isP ? (TYPES[o.type] || TYPES.other) : { ic: (TK[o.kind] || TK.other).ic, zh: (TK[o.kind] || TK.other).zh };
+  const title = isP ? (o.title || o.place?.name || '未命名') : `${o.from || '?'} → ${o.to || '?'}`;
+  const time = hm(x.s) + ' – ' + (x.e >= 1440 && !isP ? (o.arr || '') + ' +' + (o.arrOffset || 1) : hm(x.e));
+  const sub = isP && o.who && o.who.length && o.who.length < cfg().people.length ? o.who.map(id => `<span class="pn" data-person="${esc(id)}">${esc(pname(id))}</span>`).join('') : esc(isP ? whoTxt(o.who) : [o.carrier, o.number].filter(Boolean).join(' ') || whoTxt(o.who));
+  const w = 100 / x.n, compact = h < 46;
+  return `<button class="ev ty-${isP ? o.type : 'move'}${compact ? ' compact' : ''}" ${isP ? 'data-edit-plan' : 'data-edit-ticket'}="${esc(o.id)}" style="top:${top}px;height:${h}px;left:calc(${x.lane * w}% + 2px);width:calc(${w}% - 4px)">
+    <span class="et"><span class="ei">${ty.ic}</span>${esc(title)}</span>${compact ? '' : `<span class="em num">${esc(time)}</span>`}${h >= 70 ? `<span class="em">${I('user','sm')}${sub}</span>` : ''}</button>`;
+}
 function renderDay() {
-  const d = ui.day, it = dayItems(d), st = stayOn(d), prev = stayOn(addDays(d, -1));
-  const rp = dayPoints(d);
-  let h = `<div class="dayh"><h3>第${dayNo(d)}天</h3><span class="mute">${esc(mdz(d))}</span></div>` + (rp.length >= 2 ? `<a class="btn sm" style="width:100%" href="${esc(groute(rp))}" target="_blank" rel="noopener">🗺 在谷歌地图打开今天的路线（${rp.length} 站）</a>` : '');
-  if (prev && prev !== st) h += `<div class="sect">早上从 ${esc(prev.name)} 出发（退房）</div>`;
-  const any = it.filter(x => !x.t), timed = it.filter(x => x.t);
-  if (!it.length) h += `<div class="empty"><b>这天还没有安排</b>点下面「＋ 活动」添加景点、餐厅或交通</div>`;
-  if (any.length) h += `<div class="sect">任意时间</div>` + any.map(itemHTML).join('');
-  if (timed.length) { h += `<div class="sect">按时间</div>`; let last = prev && prev.lat != null ? prev : null;
-    timed.forEach(x => { const l = locOf(x); if (l && last) h += hopHTML(last, l); h += itemHTML(x); if (l) last = l }); if (st && st.lat != null && last && last !== st) h += hopHTML(last, st) }
-  h += `<div class="sect">今晚住</div>`;
-  h += st ? `<button class="stay" data-edit-stay="${esc(st.id)}"><span class="ic">🏨</span><span class="l"><div class="n">${esc(st.name)}</div><div class="k">${esc(st.address || '')}</div><div class="k">${esc(md(st.from))} 入住 · ${esc(md(st.to))} 退房 · 👥 ${esc(whoTxt(st.who))}</div></span><span class="badge ${st.booked ? 'ok' : 'no'}">${st.booked ? '已订' : '未订'}</span></button>`
-    : `<button class="stay add" data-new-stay="${esc(d)}"><span class="ic">🏨</span><span class="l">还没设置今晚住哪 · 点这里添加</span></button>`;
+  const d = ui.day, st = stayOn(d), prev = stayOn(addDays(d, -1));
+  const any = live('plans').filter(p => p.date === d && (p.anytime || !p.start)), ev = calEvents(d), rp = dayPoints(d);
+  let h = `<div class="dayh"><h3>第${dayNo(d)}天</h3><span class="mute">${esc(mdz(d))}</span></div>`;
+  if (rp.length >= 2) h += `<a class="btn sm routebtn" href="${esc(groute(rp))}" target="_blank" rel="noopener">在谷歌地图打开今天的路线 · ${rp.length} 站</a>`;
+  if (prev && prev !== st) h += `<button class="stay small" data-edit-stay="${esc(prev.id)}"><span class="ic">${I('bed')}</span><span class="l"><div class="k">早上退房出发</div><div class="n">${esc(prev.name)}</div></span></button>`;
+  // anytime strip
+  h += `<div class="anyday" data-anyadd="${d}"><div class="al"><b>任意时间</b><span>没有固定时间的安排</span></div>${any.map(p => { const ty = TYPES[p.type] || TYPES.other; return `<button class="anyit ty-${p.type}" data-edit-plan="${esc(p.id)}"><span class="ei">${ty.ic}</span>${esc(p.title || p.place?.name || '未命名')}</button>` }).join('')}</div>`;
+  // grid
+  const first = ev.length ? Math.floor(Math.min(...ev.map(x => x.s)) / 60) : 8;
+  const sH = Math.max(0, Math.min(9, first - 1)), eH = 24, H = (eH - sH) * HOUR, y = m => (m - sH * 60) / 60 * HOUR;
+  let g = '';
+  for (let k = sH; k <= eH; k++) g += `<div class="hr" style="top:${(k - sH) * HOUR}px"><span>${pad(k % 24)}:00</span></div>`;
+  let last = null, lastEnd = null;
+  ev.forEach(x => { const top = y(x.s), ht = Math.max(28, y(Math.min(x.e, eH * 60)) - top); g += evHTML(x, top, ht);
+    const l = x.k === 'plan' && x.o.place && x.o.place.lat != null ? x.o.place : null;
+    if (l && last && lastEnd != null && top - lastEnd >= 24) { const key = `${last.lat.toFixed(4)},${last.lng.toFixed(4)};${l.lat.toFixed(4)},${l.lng.toFixed(4)}`; g += `<div class="hop2" style="top:${lastEnd + 3}px" data-hop="${key}">${esc(hopText(key, last, l))}</div>` }
+    if (l) { last = l; lastEnd = top + ht } });
+  if (d === today()) { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); if (m >= sH * 60) g += `<div class="nowline" style="top:${y(m)}px"></div>` }
+  h += `<div class="cal" data-cal="${d}" data-sh="${sH}" style="height:${H}px">${g}</div><div class="calhint">点空白的时间可以添加安排</div>`;
+  h += st ? `<button class="stay" data-edit-stay="${esc(st.id)}"><span class="ic">${I('bed')}</span><span class="l"><div class="k">今晚住 · ${esc(md(st.from))} 入住 · ${esc(md(st.to))} 退房</div><div class="n">${esc(st.name)}</div><div class="k">${esc(st.address || '')}</div></span><span class="badge ${st.booked ? 'ok' : 'no'}">${st.booked ? '已订' : '未订'}</span></button>`
+    : `<button class="stay add" data-new-stay="${esc(d)}"><span class="ic">${I('bed')}</span><span class="l">还没设置今晚住哪 · 点这里添加</span></button>`;
   $('planBody').innerHTML = h;
 }
+$('planBody').addEventListener('click', e => {
+  if (e.target.closest('button,a')) return;
+  const cal = e.target.closest('[data-cal]');
+  if (cal) { const r = cal.getBoundingClientRect(), m = +cal.dataset.sh * 60 + Math.floor((e.clientY - r.top) / HOUR * 2) * 30; openPlan(null, { date: cal.dataset.cal, start: hm(m), end: hm(Math.min(m + 60, 1439)), anytime: false }); return }
+  const an = e.target.closest('[data-anyadd]'); if (an) openPlan(null, { date: an.dataset.anyadd, anytime: true });
+});
 function renderTickets() {
   const ts = live('tickets').sort((a, b) => (a.date + (a.dep || '')).localeCompare(b.date + (b.dep || '')));
   if (!ts.length) { $('planBody').innerHTML = `<div class="empty"><b>还没有交通票</b>把机票、火车票加进来，航班号、座位、确认号都放在一起，也会出现在每天的日程里</div>`; return }
   $('planBody').innerHTML = ts.map(t => { const k = TK[t.kind] || TK.other; return `<button class="tk" data-edit-ticket="${esc(t.id)}"><div class="m mute">${k.ic} ${esc(k.zh)} · 第${dayNo(t.date) || '?'}天 · ${esc(mdz(t.date))}</div>
   <div class="rt num"><span>${esc(t.from || '?')}${t.fromTerm ? ' <i>' + esc(t.fromTerm) + '</i>' : ''}<br><i>${esc(t.dep || '--:--')}</i></span><i>→</i><span style="text-align:end">${esc(t.to || '?')}${t.toTerm ? ' <i>' + esc(t.toTerm) + '</i>' : ''}<br><i>${esc(t.arr || '--:--')}${t.arrOffset ? ' (+' + t.arrOffset + ')' : ''}</i></span></div>
   <div class="g"><div><span>班次</span>${esc([t.carrier, t.number].filter(Boolean).join(' ') || '—')}</div><div><span>座位</span>${esc(t.seat || '—')}</div><div><span>确认号</span>${esc(t.conf || '—')}</div></div>
-  <div class="m" style="margin-top:6px">👥 ${esc(whoTxt(t.who))} · ${t.booked ? '<span class="pos">已订</span>' : '<span style="color:var(--warn)">未订</span>'}</div></button>` }).join('');
+  <div class="m" style="margin-top:6px">${I('user','sm')}${esc(whoTxt(t.who))} · ${t.booked ? '<span class="pos">已订</span>' : '<span style="color:var(--warn)">未订</span>'}</div></button>` }).join('');
 }
 function renderAll() {
   $('planBody').innerHTML = `<div style="margin-top:12px">` + days().map((d, i) => { const it = dayItems(d), st = stayOn(d);
     const s = it.map(x => x.k === 'plan' ? (x.o.title || x.o.place?.name) : `${x.o.from}→${x.o.to}`).join(' · ');
-    return `<button class="drow" data-goday="${d}"><span class="n">${i + 1}</span><span class="l"><b>${esc(mdz(d))}</b><div class="s">${esc(s || '还没有安排')}</div><div class="s">🏨 ${esc(st ? st.name : '未定')}</div></span></button>` }).join('') + `</div>
+    return `<button class="drow" data-goday="${d}"><span class="n">${i + 1}</span><span class="l"><b>${esc(mdz(d))}</b><div class="s">${esc(s || '还没有安排')}</div><div class="s">${I('bed','sm')}${esc(st ? st.name : '未定')}</div></span></button>` }).join('') + `</div>
   <h2>导出行程</h2><div class="card">可以把整个行程发给爸妈，或导入手机日历。<div class="btns"><button class="btn" id="copyItin">复制行程文字</button><button class="btn" id="dlIcs">下载日历文件 (.ics)</button></div></div>`;
 }
 function renderPlan() { if (!ui.day || !days().includes(ui.day)) pickDefaultDay(); renderNextUp(); document.querySelectorAll('#planMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pm === ui.pm)); $('dayStrip').classList.toggle('hide', ui.pm !== 'day'); if (ui.pm === 'day') { renderStrip(); renderDay() } else if (ui.pm === 'tickets') renderTickets(); else renderAll() }
@@ -263,7 +328,7 @@ function renderLedger() {
 function renderSum() {
   const st = stats(), er = cfg().rates.EUR || 1; let h = '';
   for (const p of cfg().people) { const s = st[p.id], b = s.paid - s.y;
-    h += `<div class="card"><div class="p-head"><h3>${esc(p.name)}</h3><div class="p-cny num">${esc(fmtY(s.y))}</div></div><div class="p-grid num"><div><span>欧元部分</span>${esc(fmt(s.EUR, 'EUR'))}</div><div><span>瑞郎部分</span>${esc(fmt(s.CHF, 'CHF'))}</div><div><span>已垫付</span>${esc(fmtY(s.paid))}</div></div>
+    h += `<div class="card pc" data-person="${esc(p.id)}"><div class="p-head"><h3><i class="av"></i>${esc(p.name)}</h3><div class="p-cny num">${esc(fmtY(s.y))}</div></div><div class="p-grid num"><div><span>欧元部分</span>${esc(fmt(s.EUR, 'EUR'))}</div><div><span>瑞郎部分</span>${esc(fmt(s.CHF, 'CHF'))}</div><div><span>已垫付</span>${esc(fmtY(s.paid))}</div></div>
     <div class="bal num ${b > .005 ? 'pos' : b < -.005 ? 'neg' : ''}">${b > .005 ? '应收回 ' + esc(fmtY(b)) : b < -.005 ? '应付出 ' + esc(fmtY(-b)) : '已两清'}</div>
     ${s.rows.length ? `<details data-p="${esc(p.id)}"${ui.open.has(p.id) ? ' open' : ''}><summary>查看 ${s.rows.length} 笔明细</summary>${s.rows.map(([e, c]) => `<div class="mini num"><span>${esc(e.date)} ${esc(e.title || '未命名')}</span><span>${esc(fmt(c, e.cur))} · ${esc(fmtY(c / 100 * rateOf(e)))}</span></div>`).join('')}</details>` : ''}</div>` }
   const se = settlements(st);
@@ -305,16 +370,16 @@ function readSet(c) {
 function saveCfg(c, msg) { c.updatedAt = Date.now(); S.config = c; commit(msg) }
 
 /* ---------- top-level render ---------- */
-const FABS = {
-  plan: `<button class="btn pri" data-fab="plan">＋ 活动</button><button class="btn" data-fab="stay">🏨 住宿</button><button class="btn" data-fab="ticket">🎫 交通票</button>`,
-  ledger: `<button class="btn" data-fab="scan">🧾 扫小票</button><button class="btn pri" data-fab="exp">＋ 记一笔</button>`
-};
+const FABS = () => ({
+  plan: `<button class="btn pri" data-fab="plan">${I('plus')}活动</button><button class="btn" data-fab="stay">${I('bed')}住宿</button><button class="btn" data-fab="ticket">${I('ticket')}交通票</button>`,
+  ledger: `<button class="btn" data-fab="scan">${I('receipt')}扫小票</button><button class="btn pri" data-fab="exp">${I('plus')}记一笔</button>`
+});
 function render() {
   $('tripName').textContent = cfg().trip; renderSync();
   for (const t of ['plan', 'map', 'ledger', 'sum', 'set']) $('v-' + t).classList.toggle('hide', t !== ui.tab);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === ui.tab));
   $('gear').setAttribute('aria-pressed', ui.tab === 'set');
-  $('fab').innerHTML = FABS[ui.tab] || '';
+  $('fab').innerHTML = FABS()[ui.tab] || '';
   if (ui.tab === 'plan') renderPlan();
   if (ui.tab === 'ledger') renderLedger();
   if (ui.tab === 'sum') renderSum();
@@ -341,7 +406,7 @@ document.addEventListener('click', e => {
   else if (d.expPlan) { const p = live('plans').find(x => x.id === d.expPlan); if (p) openExpense(Object.assign(newExpense(), { title: p.title || p.place?.name || '', date: p.date, among: p.who && p.who.length ? p.who.slice() : cfg().people.map(x => x.id), planId: p.id }), true) }
   else if (d.expTicket) { const t = live('tickets').find(x => x.id === d.expTicket); if (t) openExpense(Object.assign(newExpense(), { title: `${TK[t.kind]?.zh || ''} ${t.from}→${t.to}`.trim(), date: t.date, among: t.who && t.who.length ? t.who.slice() : cfg().people.map(x => x.id) }), true) }
   else if (d.mapday) { ui.day = d.mapday; mapCat = 'day'; setTab('map') }
-  else if (d.mapfocus) { const p = live('plans').find(x => x.id === d.mapfocus); if (p) { ui.day = p.date; mapCat = 'day'; focusId = p.id; setTab('map') } }
+  else if (d.mapfocus) { $('sheet').classList.add('hide'); document.body.style.overflow = ''; const p = live('plans').find(x => x.id === d.mapfocus); if (p) { ui.day = p.date; mapCat = 'day'; focusId = p.id; setTab('map') } }
   else if (d.fab === 'plan') openPlan(null, { date: ui.day })
   else if (d.fab === 'stay') openStay(null, { from: ui.day })
   else if (d.fab === 'ticket') openTicket(null, { date: ui.day })
@@ -403,7 +468,7 @@ function placeBlock(F) {
   return `<label class="f"><span>地点（搜索或直接输入名称）</span><div style="display:flex;gap:6px"><input class="in" id="fQ" placeholder="例如：Römerberg、新天鹅堡、酒店名" enterkeyhint="search" autocomplete="off"><button class="btn" id="fQgo" type="button">搜索</button></div></label><div id="fRes"></div>
   <div id="fPicked">${pickedHTML(F)}</div>`;
 }
-const pickedHTML = F => F.place && (F.place.lat != null || F.place.address) ? `<div class="picked"><span>📍</span><span class="l"><b>${esc(F.place.name || '')}</b><br><span class="mute">${esc(F.place.address || '')}</span></span><button class="x" type="button" id="fUnpick" aria-label="移除地点">×</button></div>` : '';
+const pickedHTML = F => F.place && (F.place.lat != null || F.place.address) ? `<div class="picked"><span>${I('pin')}</span><span class="l"><b>${esc(F.place.name || '')}</b><br><span class="mute">${esc(F.place.address || '')}</span></span><button class="x" type="button" id="fUnpick" aria-label="移除地点">×</button></div>` : '';
 let placeNear = null;
 function wirePlace(F, onPick) {
   const go = async () => { const q = val('fQ'); if (!q) return; $('fRes').innerHTML = '<div class="note">搜索中…</div>';
@@ -417,13 +482,15 @@ function wirePlace(F, onPick) {
 function openPlan(p, pre = {}) {
   const isNew = !p; const F = p ? JSON.parse(JSON.stringify(p)) : Object.assign({ id: uid(), date: ui.day || cfg().start, type: 'sight', title: '', start: '10:00', end: '11:00', anytime: true, who: [], note: '', place: null }, pre);
   const html = `${placeBlock(F)}<label class="f"><span>名称</span><input class="in" id="fTitle" value="${esc(F.title)}" placeholder="例如：参观大教堂、午餐"></label>
-  <span class="lbl">类型</span><div class="chips" id="fType">${Object.entries(TYPES).map(([k, t]) => `<button class="chip" type="button" data-ty="${k}" aria-pressed="${F.type === k}">${t.ic} ${t.zh}</button>`).join('')}<button class="chip" type="button" data-ty="stay">🏨 住宿</button></div>
+  <span class="lbl">类型</span><div class="chips" id="fType">${Object.entries(TYPES).map(([k, t]) => `<button class="chip" type="button" data-ty="${k}" aria-pressed="${F.type === k}">${t.ic} ${t.zh}</button>`).join('')}<button class="chip" type="button" data-ty="stay">${I('bed')} 住宿</button></div>
   <label class="f"><span>哪一天</span>${daySelect('fDay', F.date)}</label>
   <span class="lbl">时间</span><div class="two"><input class="in num" type="time" id="fStart" value="${esc(F.start || '10:00')}"><input class="in num" type="time" id="fEnd" value="${esc(F.end || '')}"></div>
   <div class="chips" style="margin-top:8px" id="fDur"><button class="chip" type="button" data-dur="30">30分钟</button><button class="chip" type="button" data-dur="60">1小时</button><button class="chip" type="button" data-dur="120">2小时</button><button class="chip" type="button" data-dur="180">3小时</button><button class="chip" type="button" id="fAny" aria-pressed="${!!F.anytime}">任意时间</button></div>
   <label class="f"><span>谁去</span><div id="fWho">${whoChips(F.who)}</div></label>
   <label class="f"><span>备注</span><textarea class="in" id="fNote" placeholder="门票、预约号、注意事项…">${esc(F.note)}</textarea></label>`;
-  openSheet(isNew ? '添加活动' : '修改活动', html, () => {
+  const pl0 = F.place || {};
+  const acts = isNew ? '' : `<div class="btns sacts" style="margin-top:0">${pl0.lat != null || pl0.address ? `<a class="btn sm" href="${esc(gmaps({ ...pl0, name: pl0.name || F.title }))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn sm" href="${esc(gnav(pl0))}" target="_blank" rel="noopener">导航</a>` : ''}${pl0.lat != null ? `<button class="btn sm" type="button" data-mapfocus="${esc(F.id)}">在地图看</button>` : ''}<button class="btn sm" type="button" data-exp-plan="${esc(F.id)}">＋记一笔</button></div>`;
+  openSheet(isNew ? '添加活动' : '修改活动', acts + html, () => {
     F.title = val('fTitle') || F.place?.name || ''; if (!F.title) { toast('请填写名称或搜索地点'); return false }
     F.date = val('fDay'); F.start = val('fStart'); F.end = val('fEnd'); F.note = $('fNote').value.trim(); if (!F.start) F.anytime = true;
     delete F._res; upsert('plans', F, (isNew ? '添加' : '修改') + '活动：' + F.title); ui.day = F.date;
@@ -477,7 +544,8 @@ function openTicket(t, pre = {}) {
   <label class="f"><span>谁坐</span><div id="fWho">${whoChips(F.who)}</div></label>
   <label class="f" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="fBooked" ${F.booked ? 'checked' : ''} style="width:22px;height:22px"> 已经订好</label>
   <label class="f"><span>备注</span><textarea class="in" id="fNote">${esc(F.note)}</textarea></label>`;
-  openSheet(isNew ? '添加交通票' : '修改交通票', html, () => {
+  const tacts = isNew ? '' : `<div class="btns sacts" style="margin-top:0"><button class="btn sm" type="button" data-exp-ticket="${esc(F.id)}">＋记一笔</button>${F.number ? `<a class="btn sm" href="https://www.google.com/search?q=${encodeURIComponent(F.number + ' ' + F.date)}" target="_blank" rel="noopener">查看班次状态</a>` : ''}</div>`;
+  openSheet(isNew ? '添加交通票' : '修改交通票', tacts + html, () => {
     F.from = val('fFrom'); F.to = val('fTo'); if (!F.from && !F.to) { toast('请填写出发地或目的地'); return false }
     Object.assign(F, { fromTerm: val('fFT'), toTerm: val('fTT'), date: val('fDay'), dep: val('fDep'), arr: val('fArr'), arrOffset: +val('fOff') || 0, carrier: val('fCar'), number: val('fNum'), seat: val('fSeat'), conf: val('fConf'), booked: $('fBooked').checked, note: $('fNote').value.trim() });
     upsert('tickets', F, (isNew ? '添加' : '修改') + '交通票：' + F.from + '→' + F.to); ui.day = F.date;
@@ -498,7 +566,7 @@ function chipsE(sel, attr) { const P = cfg().people, allOn = P.every(p => sel.in
 function drawEd() {
   const d = D, P = cfg().people, hasKey = !!LS.raw('trip.claudeKey');
   $('ed').innerHTML = `
-  <div class="btns" style="margin-top:0"><button class="btn" type="button" id="ePaste" style="flex:1">📋 粘贴小票文字</button><button class="btn" type="button" id="ePhoto" style="flex:1">📷 拍照识别${hasKey ? '' : '（需密钥）'}</button></div>
+  <div class="btns" style="margin-top:0"><button class="btn" type="button" id="ePaste" style="flex:1">${I('clip')}粘贴小票文字</button><button class="btn" type="button" id="ePhoto" style="flex:1">${I('camera')}拍照识别${hasKey ? '' : '（需密钥）'}</button></div>
   <div id="ePasteBox" class="${d._scanOpen ? '' : 'hide'}"><div class="note">在「相机」或「照片」里打开小票照片 → 长按文字 → 全选 → 拷贝，再粘贴到这里。</div><textarea class="in" id="eRaw" placeholder="把小票文字粘贴到这里">${esc(d._raw || '')}</textarea><div class="btns"><button class="btn pri" type="button" id="eParse">识别</button></div></div>
   <div id="eMsg" class="msg ${d._msg ? '' : 'hide'}">${esc(d._msg || '')}</div>
   ${d._choose ? `<div class="choose"><b>识别出 ${d.items.length} 项${d.totalStr ? '，实付 ' + esc(d.cur === 'EUR' ? '€' : 'CHF ') + esc(d.totalStr) : ''}。怎么分？</b><div class="btns"><button class="btn pri" type="button" data-choose="items">逐项分给每个人</button><button class="btn" type="button" data-choose="equal">全部平分</button></div></div>` : ''}
@@ -519,13 +587,14 @@ function drawSplit() {
   if (d.mode !== 'items') { $('eSplit').innerHTML = chipsE(d.among, 'data-am') + (d.items.length ? `<button class="btn sm" type="button" data-m="items" style="margin-top:10px">改回按每一项点选（${d.items.length} 项）</button>` : ''); return }
   if (!P.some(p => p.id === d._pick)) d._pick = P[0].id;
   const pk = d._pick, pn = pname(pk), un = d.items.filter(it => !(it.who && it.who.length)).length;
+  $('eSplit').dataset.pk = pk;
   $('eSplit').innerHTML = `<div class="pickbar"><div class="lbl">先选人，再点属于他/她的项目（一项可以点给好几个人，他们平分这一项）</div>
     <div class="chips">${P.map(p => `<button class="chip pk" type="button" data-ppick="${esc(p.id)}" aria-pressed="${p.id === pk}">${esc(p.name)} <small class="num" data-pt="${esc(p.id)}"></small></button>`).join('')}</div>
     <div class="btns" style="margin-top:8px"><button class="btn sm" type="button" data-allmine>剩下没点的都给${esc(pn)}</button><button class="btn sm" type="button" data-allshare>全部平分</button><button class="btn sm" type="button" data-clearwho>清空重选</button></div>
     <div class="note" id="eUn" style="color:var(--warn)">${un ? `还有 ${un} 项没点（虚线框），没点的按全员平分` : ''}</div></div>` +
     d.items.map((it, i) => { const w = it.who || [], on = w.includes(pk);
       return `<div class="item tap${w.length ? '' : ' un'}${on ? ' sel' : ''}" data-row="${i}"><div class="h"><button class="tick" type="button" data-tick="${i}" aria-pressed="${on}" aria-label="${on ? '取消' : '算给'}${esc(pn)}：${esc(it.name)}">✓</button><input class="in" data-iname="${i}" value="${esc(it.name)}" placeholder="项目" aria-label="项目名称"><input class="in pr num" data-iprice="${i}" inputmode="decimal" value="${esc(it.priceStr)}" placeholder="0.00" aria-label="金额"><button class="x" type="button" data-idel="${i}" aria-label="删除这一项">×</button></div>
-      <div class="who">${it.zh ? `<span class="zh">${esc(it.zh)}</span>` : ''}<span class="wh">${w.length ? '👤 ' + esc(w.length >= P.length ? '全员' : w.map(pname).join('、')) : '未点 · 按全员平分'}</span></div></div>` }).join('') +
+      <div class="who">${it.zh ? `<span class="zh">${esc(it.zh)}</span>` : ''}<span class="wh">${w.length ? (w.length >= P.length ? '全员' : w.map(id => `<span class="pn" data-person="${esc(id)}">${esc(pname(id))}</span>`).join('')) : '未点 · 按全员平分'}</span></div></div>` }).join('') +
     `<button class="btn" type="button" id="addItem" style="width:100%;margin-top:4px">＋ 添加一项</button><div class="note num" id="eDiff"></div>`;
 }
 function drawShares() {
@@ -660,7 +729,7 @@ $('importFile').addEventListener('change', async e => { const f = e.target.files
 
 /* ---------- map ---------- */
 let map = null, mapCat = 'day', markers = [], focusId = null, poiCache = {}, mapStyleReady = false;
-const DAYCOL = ['#0b5d63', '#c2410c', '#6d28d9', '#be123c', '#15803d', '#a16207', '#1d4ed8', '#9d174d'];
+const DAYCOL = ['#1b2333', '#c2410c', '#6d28d9', '#be123c', '#15803d', '#a16207', '#1d4ed8', '#9d174d'];
 function initMap() {
   if (map) return; if (!window.maplibregl) { setTimeout(initMap, 300); return }
   map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [8.68, 50.11], zoom: 10, attributionControl: { compact: true }, cooperativeGestures: false });
@@ -670,14 +739,14 @@ function initMap() {
     for (const l of map.getStyle().layers) if (l.type === 'symbol' && l['source-layer'] === 'place') { try { map.setLayoutProperty(l.id, 'text-field', ['case', ['all', ['has', 'name:zh'], ['!=', ['get', 'name:zh'], ['get', 'name']]], ['concat', ['get', 'name:zh'], '\n', ['get', 'name']], ['get', 'name']]) } catch {} }
     map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': .9 } });
-    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['!=', ['get', 'straight'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 4 } });
-    map.addLayer({ id: 'route-straight', type: 'line', source: 'route', filter: ['==', ['get', 'straight'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 3, 'line-dasharray': [2, 2] } });
+    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['!=', ['get', 'straight'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#1b2333'], 'line-width': 4 } });
+    map.addLayer({ id: 'route-straight', type: 'line', source: 'route', filter: ['==', ['get', 'straight'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#1b2333'], 'line-width': 3, 'line-dasharray': [2, 2] } });
     mapStyleReady = true; drawMap(true);
   });
   let poiT; map.on('moveend', () => { updateGBtn(); if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) { clearTimeout(poiT); poiT = setTimeout(() => loadPois(false), 700) } });
 }
 function clearMarkers() { markers.forEach(m => m.remove()); markers = [] }
-function pinEl(cls, txt, bg, label) { const el = document.createElement('div'); el.className = 'pin ' + cls; if (bg) el.style.background = bg; el.textContent = txt; el.setAttribute('role', 'button'); el.setAttribute('aria-label', label || txt); return el }
+function pinEl(cls, txt, bg, label) { const el = document.createElement('div'); el.className = 'pin ' + cls; if (bg) el.style.background = bg; if (String(txt).startsWith('<svg')) el.innerHTML = txt; else el.textContent = txt; el.setAttribute('role', 'button'); el.setAttribute('aria-label', label || txt); return el }
 function addMarker(lng, lat, el, popHTML, onOpen) { const p = new maplibregl.Popup({ offset: 18, maxWidth: '280px' }).setHTML(popHTML); if (onOpen) p.on('open', () => onOpen(p)); const m = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).setPopup(p).addTo(map); markers.push(m); return m }
 function setRoute(features) { const src = map.getSource('route'); if (src) src.setData({ type: 'FeatureCollection', features }) }
 function fit(pts) { if (!pts.length) return; if (pts.length === 1) { map.flyTo({ center: [pts[0].lng, pts[0].lat], zoom: 14 }); return } const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.lng, p.lat])); map.fitBounds(b, { padding: { top: 90, bottom: 150, left: 50, right: 60 }, maxZoom: 15, duration: 600 }) }
@@ -690,7 +759,7 @@ function dayPoints(d) {
   return pts;
 }
 function planPop(p) { const pl = p.place || {}, ty = TYPES[p.type] || TYPES.other; return `<div class="pp"><b>${ty.ic} ${esc(p.title || pl.name)}</b><div class="m">第${dayNo(p.date)}天 · ${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? '–' + esc(p.end) : '')}${pl.address ? '<br>' + esc(pl.address) : ''}</div><div class="btns"><a class="btn" href="${esc(gmaps({ ...pl, name: pl.name || p.title }))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-plan="${esc(p.id)}">修改</button></div></div>` }
-function stayPop(s, lbl) { return `<div class="pp"><b>🏨 ${esc(s.name)}</b><div class="m">${esc(lbl || '')} · ${esc(md(s.from))}–${esc(md(s.to))} · ${s.booked ? '已订' : '未订'}<br>${esc(s.address || '')}</div><div class="btns"><a class="btn" href="${esc(gmaps(s))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(s))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-stay="${esc(s.id)}">修改</button></div></div>` }
+function stayPop(s, lbl) { return `<div class="pp"><b>${I('bed','sm')}${esc(s.name)}</b><div class="m">${esc(lbl || '')} · ${esc(md(s.from))}–${esc(md(s.to))} · ${s.booked ? '已订' : '未订'}<br>${esc(s.address || '')}</div><div class="btns"><a class="btn" href="${esc(gmaps(s))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(s))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-stay="${esc(s.id)}">修改</button></div></div>` }
 let routeSeq = 0;
 async function drawMap(doFit) {
   if (!map || !mapStyleReady) return;
@@ -702,7 +771,7 @@ async function drawMap(doFit) {
   clearMarkers(); setRoute([]); mapMsg('');
   if (mapCat === 'day') {
     const pts = dayPoints(ui.day); let n = 0;
-    pts.forEach(p => { if (p.kind === 'stay') addMarker(p.lng, p.lat, pinEl('hotel', '🏨', '#0b5d63', p.o.name), stayPop(p.o, p.label)); else { n++; const el = pinEl('', String(n), (TYPES[p.o.type] || TYPES.other).c.replace(/var\((--[\w-]+)\)/, (m, v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim()), p.o.title); const mk = addMarker(p.lng, p.lat, el, planPop(p.o)); if (focusId === p.o.id) setTimeout(() => { map.flyTo({ center: [p.lng, p.lat], zoom: 15 }); mk.togglePopup() }, 300) } });
+    pts.forEach(p => { if (p.kind === 'stay') addMarker(p.lng, p.lat, pinEl('hotel', I('bed'), '#ffffff', p.o.name), stayPop(p.o, p.label)); else { n++; const el = pinEl('', String(n), '#1b2333', p.o.title); const mk = addMarker(p.lng, p.lat, el, planPop(p.o)); if (focusId === p.o.id) setTimeout(() => { map.flyTo({ center: [p.lng, p.lat], zoom: 15 }); mk.togglePopup() }, 300) } });
     if (!pts.length) mapMsg('这天还没有带地点的安排'); else if (doFit && !focusId) fit(pts);
     focusId = null;
     if (pts.length >= 2) { const seq = ++routeSeq; setRoute([{ type: 'Feature', properties: { straight: true }, geometry: { type: 'LineString', coordinates: pts.map(p => [p.lng, p.lat]) } }]);
@@ -710,11 +779,11 @@ async function drawMap(doFit) {
   } else if (mapCat === 'all') {
     const feats = [], all = [];
     days().forEach((d, i) => { const pts = dayPoints(d).filter(p => p.kind === 'plan'); const st = stayOn(d); if (st && st.lat != null) pts.push({ kind: 'stay', o: st, lat: st.lat, lng: st.lng }); const col = DAYCOL[i % DAYCOL.length];
-      pts.forEach(p => { all.push(p); if (p.kind === 'stay') addMarker(p.lng, p.lat, pinEl('hotel', '🏨', col, p.o.name), stayPop(p.o, `第${i + 1}天晚上`)); else addMarker(p.lng, p.lat, pinEl('', String(i + 1), col, p.o.title), planPop(p.o)) });
+      pts.forEach(p => { all.push(p); if (p.kind === 'stay') addMarker(p.lng, p.lat, pinEl('hotel', I('bed'), col, p.o.name), stayPop(p.o, `第${i + 1}天晚上`)); else addMarker(p.lng, p.lat, pinEl('', String(i + 1), col, p.o.title), planPop(p.o)) });
       if (pts.length >= 2) feats.push({ type: 'Feature', properties: { color: col, straight: true }, geometry: { type: 'LineString', coordinates: pts.map(p => [p.lng, p.lat]) } }) });
     setRoute(feats); if (!all.length) mapMsg('还没有带地点的安排'); else if (doFit) fit(all);
   } else if (mapCat === 'saved') {
-    const sv = live('saved'); sv.forEach(s => addMarker(s.lng, s.lat, pinEl('saved', '★', null, s.name), poiPop(s, true), p => wirePoiPop(p, s)));
+    const sv = live('saved'); sv.forEach(s => addMarker(s.lng, s.lat, pinEl('saved', I('star'), null, s.name), poiPop(s, true), p => wirePoiPop(p, s)));
     if (!sv.length) mapMsg('还没有收藏，在地图上搜索或浏览「景点/餐厅」时点 ☆ 收藏'); else if (doFit) fit(sv);
   } else loadPois(true);
 }
@@ -735,7 +804,7 @@ async function loadPois(fromClick) {
     list = [...seen.values()]; if (list.length) poiCache[key] = list }
   if (mapCat !== cat) return;
   clearMarkers();
-  list.forEach(p => addMarker(p.lng, p.lat, pinEl('poi', { sights: '★', hotels: 'H', food: '🍴', cafe: '☕' }[cat], null, p.name), poiPop(p, false), pp => wirePoiPop(pp, p)));
+  list.forEach(p => addMarker(p.lng, p.lat, pinEl('poi', I({ sights: 'sight', hotels: 'bed', food: 'food', cafe: 'cafe' }[cat]), null, p.name), poiPop(p, false), pp => wirePoiPop(pp, p)));
   mapMsg(list.length ? `这一片有 ${list.length} 个${CATZH[cat]}，点图标看详情` : '这一片没找到' + CATZH[cat] + '，拖动地图换个地方试试'); setTimeout(() => { if (mapCat === cat) mapMsg('') }, 3500);
 }
 function poiPop(p) { const sv = live('saved').some(s => s.id === p.id); return `<div class="pp"><b>${esc(p.name)}</b>${p.zh && p.zh !== p.name ? `<div>${esc(p.zh)}</div>` : ''}<div class="m">${esc([CATZH[p.cat], p.stars && p.stars + '星', p.cuisine && p.cuisine.replace(/;/g, ', ')].filter(Boolean).join(' · '))}${p.address ? '<br>' + esc(p.address) : ''}</div>
@@ -758,7 +827,7 @@ $('mapResults').addEventListener('click', e => { const b = e.target.closest('[da
   const r = mapRes[+b.dataset.mr]; const c = r.cat || ''; const cat = /hotel|hostel|guest_house|apartment/.test(c) ? 'hotels' : /restaurant|fast_food|biergarten|pub|bar/.test(c) ? 'food' : /cafe/.test(c) ? 'cafe' : 'sights';
   const p = { id: 'osm-q' + r.lat.toFixed(5) + r.lng.toFixed(5), name: r.name, zh: r.zh, lat: r.lat, lng: r.lng, cat, address: r.address, web: '' };
   if (searchMk) searchMk.remove(); const pop = new maplibregl.Popup({ offset: 18, maxWidth: '280px' }).setHTML(poiPop(p)); pop.on('open', () => wirePoiPop(pop, p));
-  searchMk = new maplibregl.Marker({ element: pinEl('poi', '●', '#1d4ed8', r.name) }).setLngLat([r.lng, r.lat]).setPopup(pop).addTo(map);
+  searchMk = new maplibregl.Marker({ element: pinEl('poi', I('pin'), '#1b2333', r.name) }).setLngLat([r.lng, r.lat]).setPopup(pop).addTo(map);
   map.flyTo({ center: [r.lng, r.lat], zoom: 15 }); setTimeout(() => { if (!pop.isOpen()) searchMk.togglePopup() }, 700) });
 let searchMk = null;
 function updateGBtn() {
@@ -772,6 +841,7 @@ document.addEventListener('click', e => { if (e.target.closest('.maplibregl-popu
 
 /* ---------- boot ---------- */
 (function boot() {
+  document.querySelectorAll('.ti').forEach(el => el.innerHTML = I(el.dataset.i));
   pickDefaultDay();
   const dr = LS.get('trip.draft', null);
   render();

@@ -7,16 +7,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="旅行账本">
-<meta name="theme-color" content="#0b5d63">
+<meta name="theme-color" content="#1b2333">
 <title>旅行账本</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
 <body>
 <header id="top">
-  <div class="tt"><b id="tripName">欧洲之旅</b><span class="tr"><span id="sync" class="wait"><i></i><span id="syncTxt">读取中…</span></span><button id="gear" aria-label="设置">⚙︎</button></span></div>
+  <div class="tt"><b id="tripName">欧洲之旅</b><span class="tr"><span id="sync" class="wait"><i></i><span id="syncTxt">读取中…</span></span><button id="gear" aria-label="设置"><span class="ti" data-i="gear"></span></button></span></div>
 </header>
 
 <main>
@@ -66,10 +68,10 @@
 <div id="fab"></div>
 
 <nav id="tabs">
-  <button data-tab="plan" aria-selected="true"><span>🗓</span>行程</button>
-  <button data-tab="map" aria-selected="false"><span>🗺</span>地图</button>
-  <button data-tab="ledger" aria-selected="false"><span>🧾</span>账目</button>
-  <button data-tab="sum" aria-selected="false"><span>👥</span>汇总</button>
+  <button data-tab="plan" aria-selected="true"><span class="ti" data-i="cal"></span>行程</button>
+  <button data-tab="map" aria-selected="false"><span class="ti" data-i="map"></span>地图</button>
+  <button data-tab="ledger" aria-selected="false"><span class="ti" data-i="receipt"></span>账目</button>
+  <button data-tab="sum" aria-selected="false"><span class="ti" data-i="people"></span>汇总</button>
 </nav>
 
 <div id="sheet" class="hide" role="dialog" aria-modal="true">
@@ -82,6 +84,6 @@
 <input type="file" id="importFile" accept="application/json,.json" class="hide">
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
