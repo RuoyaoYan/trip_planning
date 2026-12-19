@@ -201,3 +201,9 @@ body.maptab #mapWrap{height:calc(100dvh - 44px - 53px - env(safe-area-inset-top)
 #gear[aria-pressed=true]{opacity:1;background:#ffffff26}
 .sethead{display:flex;align-items:center;gap:12px;margin:4px 0}
 .sethead b{font-size:18px}
+.pickbar{margin:0 -16px 6px;padding:8px 16px 6px}
+.item .h{gap:6px}
+.item .h .pr{width:76px}
+.item .h .x{width:30px}
+.tick{width:36px;height:36px;font-size:16px}
+.item .who{margin-left:44px}
