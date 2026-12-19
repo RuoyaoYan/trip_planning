@@ -652,7 +652,7 @@ function initMap() {
     map.addLayer({ id: 'route-straight', type: 'line', source: 'route', filter: ['==', ['get', 'straight'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 3, 'line-dasharray': [2, 2] } });
     mapStyleReady = true; drawMap(true);
   });
-  map.on('moveend', () => { if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) loadPois(false) });
+  let poiT; map.on('moveend', () => { if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) { clearTimeout(poiT); poiT = setTimeout(() => loadPois(false), 700) } });
 }
 function clearMarkers() { markers.forEach(m => m.remove()); markers = [] }
 function pinEl(cls, txt, bg, label) { const el = document.createElement('div'); el.className = 'pin ' + cls; if (bg) el.style.background = bg; el.textContent = txt; el.setAttribute('role', 'button'); el.setAttribute('aria-label', label || txt); return el }
@@ -695,26 +695,25 @@ async function drawMap(doFit) {
     if (!sv.length) mapMsg('还没有收藏，在地图上搜索或浏览「景点/餐厅」时点 ☆ 收藏'); else if (doFit) fit(sv);
   } else loadPois(true);
 }
-const OVQ = { sights: '[tourism~"^(attraction|museum|viewpoint|gallery|zoo|theme_park)$"];nwr(around:R,LAT,LNG)[historic~"^(castle|monument|memorial|ruins)$"]', hotels: '[tourism~"^(hotel|hostel|guest_house|apartment)$"]', food: '[amenity~"^(restaurant|biergarten)$"]', cafe: '[amenity~"^(cafe|ice_cream)$"]' };
+const NQ = { sights: ['museum', 'attraction', 'viewpoint', 'castle', 'monument'], hotels: ['hotel'], food: ['restaurant'], cafe: ['cafe'] };
 const CATZH = { sights: '景点', hotels: '酒店', food: '餐厅', cafe: '咖啡' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function loadPois(fromClick) {
   const cat = mapCat; if (map.getZoom() < 12) { clearMarkers(); mapMsg('放大到城市里，才能看到附近的' + CATZH[cat]); return }
-  const c = map.getCenter(), R = Math.min(2500, Math.round(40000000 / Math.pow(2, map.getZoom()) * 0.9)); const key = cat + ':' + c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + ':' + R;
+  const b = map.getBounds(), vb = [b.getWest(), b.getNorth(), b.getEast(), b.getSouth()].map(x => x.toFixed(4)).join(','), key = cat + ':' + vb;
   mapMsg('正在找附近的' + CATZH[cat] + '…');
-  let els = poiCache[key];
-  if (!els) { try { const body = '[out:json][timeout:20];(nwr(around:R,LAT,LNG)' + OVQ[cat] + ';);out center 80;';
-      const q = body.replace(/R/g, R).replace(/LAT/g, c.lat.toFixed(5)).replace(/LNG/g, c.lng.toFixed(5));
-      els = null;
-      for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
-        try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
-          const r = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac.signal }); clearTimeout(tm);
-          if (r.ok) { els = (await r.json()).elements || []; break } } catch {} }
-      if (!els) throw 0; poiCache[key] = els } catch { if (mapCat === cat) mapMsg('暂时查不到，稍后再试'); return } }
+  let list = poiCache[key];
+  if (!list) { const seen = new Map();
+    for (const [i, term] of NQ[cat].entries()) { if (mapCat !== cat) return; if (i) await sleep(1100);
+      try { const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&amenity=${encodeURIComponent(term)}&viewbox=${vb}&bounded=1&limit=40&namedetails=1&extratags=1&accept-language=zh-CN,en`;
+        const r = await fetch(u); if (!r.ok) continue;
+        for (const x of await r.json()) { const nd = x.namedetails || {}, et = x.extratags || {}; const name = nd.name || x.name; if (!name || seen.has(x.osm_type + x.osm_id)) continue;
+          seen.set(x.osm_type + x.osm_id, { id: 'osm-' + x.osm_type + x.osm_id, name, zh: nd['name:zh'] || nd['name:zh-Hans'] || '', lat: +x.lat, lng: +x.lon, cat, address: x.display_name.split(',').slice(1, 4).join(',').trim(), web: et.website || et['contact:website'] || '', stars: et.stars || '', cuisine: et.cuisine || '' }) } } catch {} }
+    list = [...seen.values()]; if (list.length) poiCache[key] = list }
   if (mapCat !== cat) return;
   clearMarkers();
-  const list = els.map(e => ({ id: 'osm-' + e.type + e.id, name: e.tags?.name || '', zh: e.tags?.['name:zh'] || '', lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon, cat, address: [e.tags?.['addr:street'], e.tags?.['addr:housenumber'], e.tags?.['addr:city']].filter(Boolean).join(' '), web: e.tags?.website || '', stars: e.tags?.stars || '', cuisine: e.tags?.cuisine || '' })).filter(p => p.name && p.lat != null);
   list.forEach(p => addMarker(p.lng, p.lat, pinEl('poi', { sights: '★', hotels: 'H', food: '🍴', cafe: '☕' }[cat], null, p.name), poiPop(p, false), pp => wirePoiPop(pp, p)));
-  mapMsg(list.length ? `附近 ${list.length} 个${CATZH[cat]}，点图标看详情` : '附近没找到' + CATZH[cat]); setTimeout(() => { if (mapCat === cat) mapMsg('') }, 3500);
+  mapMsg(list.length ? `这一片有 ${list.length} 个${CATZH[cat]}，点图标看详情` : '这一片没找到' + CATZH[cat] + '，拖动地图换个地方试试'); setTimeout(() => { if (mapCat === cat) mapMsg('') }, 3500);
 }
 function poiPop(p) { const sv = live('saved').some(s => s.id === p.id); return `<div class="pp"><b>${esc(p.name)}</b>${p.zh && p.zh !== p.name ? `<div>${esc(p.zh)}</div>` : ''}<div class="m">${esc([CATZH[p.cat], p.stars && p.stars + '星', p.cuisine && p.cuisine.replace(/;/g, ', ')].filter(Boolean).join(' · '))}${p.address ? '<br>' + esc(p.address) : ''}</div>
   <select class="in" data-addday>${days().map((d, i) => `<option value="${d}"${d === ui.day ? ' selected' : ''}>第${i + 1}天 · ${esc(mdz(d))}</option>`).join('')}</select>
