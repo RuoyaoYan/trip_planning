@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "config": {
+  "trip": "Euro Trip · 欧洲之旅",
+  "start": "2027-04-23",
+  "end": "2027-05-11",
+  "people": [
+   {
+    "id": "p1",
+    "name": "我"
+   },
+   {
+    "id": "p2",
+    "name": "朋友"
+   },
+   {
+    "id": "p3",
+    "name": "爸爸"
+   },
+   {
+    "id": "p4",
+    "name": "妈妈"
+   }
+  ],
+  "rates": {
+   "EUR": 7.75,
+   "CHF": 8.3
+  },
+  "rateMode": "each",
+  "ratesAt": "",
+  "updatedAt": 1
+ },
+ "expenses": [],
+ "plans": [
+  {
+   "id": "ts-fra",
+   "date": "2027-04-23",
+   "type": "move",
+   "title": "法兰克福机场 Frankfurt Airport",
+   "start": "15:15",
+   "end": "16:15",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Frankfurt Airport",
+    "address": "60547 Frankfurt am Main, Germany",
+    "lat": 50.0379,
+    "lng": 8.5622
+   },
+   "updatedAt": 1
+  }
+ ],
+ "stays": [
+  {
+   "id": "ts-ibis",
+   "name": "ibis Frankfurt Centrum",
+   "address": "Speicherstraße 4, 60327 Frankfurt am Main, Germany",
+   "lat": 50.1046,
+   "lng": 8.6648,
+   "from": "2027-04-23",
+   "to": "2027-04-24",
+   "who": [],
+   "booked": false,
+   "conf": "",
+   "url": "",
+   "note": "",
+   "updatedAt": 1
+  }
+ ],
+ "tickets": [],
+ "saved": []
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="旅行账本">
+<meta name="theme-color" content="#0b5d63">
+<title>旅行账本</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <div class="tt"><b id="tripName">欧洲之旅</b><span id="sync" class="wait"><i></i><span id="syncTxt">读取中…</span></span></div>
+</header>
+
+<main>
+  <!-- 行程 -->
+  <section id="v-plan">
+    <div id="nextUp"></div>
+    <div class="seg" id="planMode"><button data-pm="day" aria-pressed="true">每日日程</button><button data-pm="tickets" aria-pressed="false">交通票</button><button data-pm="all" aria-pressed="false">全部天数</button></div>
+    <div id="dayStrip" class="strip"></div>
+    <div id="planBody"></div>
+  </section>
+
+  <!-- 地图 -->
+  <section id="v-map" class="hide">
+    <div id="mapWrap">
+      <div id="map"></div>
+      <form id="mapSearch" class="msearch"><input id="mapQ" type="search" placeholder="搜索酒店、餐厅、景点…" enterkeyhint="search" autocomplete="off"><button aria-label="搜索">⌕</button></form>
+      <div id="mapResults" class="mres hide"></div>
+      <div class="mbar">
+        <div class="mchips" id="mapCats">
+          <button data-cat="day" aria-pressed="true">当天路线</button>
+          <button data-cat="all" aria-pressed="false">全部行程</button>
+          <button data-cat="sights" aria-pressed="false">景点</button>
+          <button data-cat="hotels" aria-pressed="false">酒店</button>
+          <button data-cat="food" aria-pressed="false">餐厅</button>
+          <button data-cat="cafe" aria-pressed="false">咖啡</button>
+          <button data-cat="saved" aria-pressed="false">★ 收藏</button>
+        </div>
+        <div class="mday"><button id="mPrev" aria-label="前一天">‹</button><span id="mDayLbl"></span><button id="mNext" aria-label="后一天">›</button></div>
+      </div>
+      <div id="mapMsg" class="mmsg hide"></div>
+    </div>
+  </section>
+
+  <!-- 账目 -->
+  <section id="v-ledger" class="hide">
+    <div class="money"><div id="bigCny" class="num">¥0.00</div><div id="subs" class="num"></div></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- 汇总 -->
+  <section id="v-sum" class="hide"><div id="sum"></div></section>
+
+  <!-- 设置 -->
+  <section id="v-set" class="hide"><div id="setv"></div></section>
+</main>
+
+<div id="fab"></div>
+
+<nav id="tabs">
+  <button data-tab="plan" aria-selected="true"><span>🗓</span>行程</button>
+  <button data-tab="map" aria-selected="false"><span>🗺</span>地图</button>
+  <button data-tab="ledger" aria-selected="false"><span>🧾</span>账目</button>
+  <button data-tab="sum" aria-selected="false"><span>👥</span>汇总</button>
+  <button data-tab="set" aria-selected="false"><span>⚙︎</span>设置</button>
+</nav>
+
+<div id="sheet" class="hide" role="dialog" aria-modal="true">
+  <div class="sbar"><button class="btn" id="sCancel">取消</button><h3 id="sTitle"></h3><button class="btn dang" id="sDel">删除</button></div>
+  <div class="swrap" id="sBody"></div>
+  <div class="ssave"><button class="btn pri" id="sSave">保存</button></div>
+</div>
+<div id="toast" class="hide"></div>
+<input type="file" id="photoFile" accept="image/*" class="hide">
+<input type="file" id="importFile" accept="application/json,.json" class="hide">
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
