@@ -184,3 +184,15 @@ details summary{cursor:pointer;color:var(--acc);margin-top:10px;font-size:14px}
 body.maptab main{padding-bottom:0}
 body.maptab #mapWrap{height:calc(100dvh - 44px - 53px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .maplibregl-ctrl-top-right{top:62px}
+.mrow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.gbtn{background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;border-radius:999px;padding:9px 14px;box-shadow:0 2px 8px #0003;white-space:nowrap;margin-left:auto}
+.pickbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:3;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.chip.pk small{font-weight:500;opacity:.85}
+.item.tap{cursor:pointer;transition:outline-color .15s}
+.item.sel{outline:2px solid var(--acc);outline-offset:-1px}
+.tick{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:transparent;font-weight:800;font-size:18px;flex:none}
+.tick[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.item .who{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:6px 2px 0 48px;color:var(--mute)}
+.item .who .zh{margin:0}
+.item .who .wh{margin-left:auto;text-align:end}
+.item.sel .who .wh{color:var(--acc);font-weight:600}

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 <header id="top">
@@ -44,7 +44,7 @@
           <button data-cat="cafe" aria-pressed="false">咖啡</button>
           <button data-cat="saved" aria-pressed="false">★ 收藏</button>
         </div>
-        <div class="mday"><button id="mPrev" aria-label="前一天">‹</button><span id="mDayLbl"></span><button id="mNext" aria-label="后一天">›</button></div>
+        <div class="mrow"><div class="mday"><button id="mPrev" aria-label="前一天">‹</button><span id="mDayLbl"></span><button id="mNext" aria-label="后一天">›</button></div><a id="mGoogle" class="gbtn" target="_blank" rel="noopener" href="https://www.google.com/maps">G 在谷歌地图打开</a></div>
       </div>
       <div id="mapMsg" class="mmsg hide"></div>
     </div>
@@ -83,6 +83,6 @@
 <input type="file" id="importFile" accept="application/json,.json" class="hide">
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

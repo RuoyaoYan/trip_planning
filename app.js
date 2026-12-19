@@ -28,7 +28,9 @@ const fmt = (c, cur) => { const s = Math.abs(c / 100).toLocaleString('zh-CN', { 
 const fmtY = y => fmt(Math.round(y * 100), 'CNY');
 const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin) };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-const gmaps = p => p && p.lat != null ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : p && (p.address || p.name) ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((p.name || '') + ' ' + (p.address || '')) : '';
+const gmaps = p => !p ? '' : p.name ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + (p.address ? ', ' + p.address : p.lat != null ? ` ${p.lat},${p.lng}` : '')) : p.lat != null ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : p.address ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.address) : '';
+const groute = pts => { if (!pts.length) return ''; if (pts.length === 1) return gmaps(pts[0]); const ll = p => p.lat + ',' + p.lng; const mid = pts.slice(1, -1).slice(0, 9);
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + ll(pts[0]) + '&destination=' + ll(pts[pts.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(ll).join('|')) : '') };
 const gnav = p => p && p.lat != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}` : gmaps(p);
 function toast(t, ms = 2200) { const el = $('toast'); el.textContent = t; el.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hide'), ms) }
 function km(a, b) { const R = 6371, r = x => x * Math.PI / 180; const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)) }
@@ -194,7 +196,7 @@ function itemHTML(x) {
     <div class="acts"><button class="btn" data-exp-ticket="${esc(t.id)}">＋记一笔</button>${t.number ? `<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(t.number + ' ' + t.date)}" target="_blank" rel="noopener">查看状态</a>` : ''}</div></div>` }
   const p = x.o, ty = TYPES[p.type] || TYPES.other, pl = p.place || {};
   return `<div class="it" style="--tc:${ty.c}"><button class="h" data-edit-plan="${esc(p.id)}"><span class="ic">${ty.ic}</span><span class="l"><div class="t">${esc(p.title || pl.name || '未命名')}</div><div class="m num">${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? ' – ' + esc(p.end) : '')}${pl.address ? ' · ' + esc(pl.address) : ''}</div><div class="m">👥 ${esc(whoTxt(p.who))}</div>${p.note ? `<div class="nt">${esc(p.note)}</div>` : ''}</span></button>
-  <div class="acts">${pl.lat != null || pl.address ? `<a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a>` : ''}${pl.lat != null ? `<button class="btn" data-mapfocus="${esc(p.id)}">在地图看</button>` : ''}<button class="btn" data-exp-plan="${esc(p.id)}">＋记一笔</button></div></div>`;
+  <div class="acts">${pl.lat != null || pl.address ? `<a class="btn" href="${esc(gmaps({ ...pl, name: pl.name || p.title }))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a>` : ''}${pl.lat != null ? `<button class="btn" data-mapfocus="${esc(p.id)}">在地图看</button>` : ''}<button class="btn" data-exp-plan="${esc(p.id)}">＋记一笔</button></div></div>`;
 }
 function hopHTML(a, b) { const key = `${a.lat.toFixed(4)},${a.lng.toFixed(4)};${b.lat.toFixed(4)},${b.lng.toFixed(4)}`; return `<div class="hop" data-hop="${key}">${esc(hopText(key, a, b))}</div>` }
 const hopCache = LS.get('trip.hops', {});
@@ -217,7 +219,8 @@ async function runHops() {
 function locOf(x) { if (x.k === 'plan' && x.o.place && x.o.place.lat != null) return x.o.place; return null }
 function renderDay() {
   const d = ui.day, it = dayItems(d), st = stayOn(d), prev = stayOn(addDays(d, -1));
-  let h = `<div class="dayh"><h3>第${dayNo(d)}天</h3><span class="mute">${esc(mdz(d))}</span></div>`;
+  const rp = dayPoints(d);
+  let h = `<div class="dayh"><h3>第${dayNo(d)}天</h3><span class="mute">${esc(mdz(d))}</span></div>` + (rp.length >= 2 ? `<a class="btn sm" style="width:100%" href="${esc(groute(rp))}" target="_blank" rel="noopener">🗺 在谷歌地图打开今天的路线（${rp.length} 站）</a>` : '');
   if (prev && prev !== st) h += `<div class="sect">早上从 ${esc(prev.name)} 出发（退房）</div>`;
   const any = it.filter(x => !x.t), timed = it.filter(x => x.t);
   if (!it.length) h += `<div class="empty"><b>这天还没有安排</b>点下面「＋ 活动」添加景点、餐厅或交通</div>`;
@@ -509,11 +512,17 @@ function drawEd() {
   drawSplit(); drawShares();
 }
 function drawSplit() {
-  const d = D;
-  if (d.mode !== 'items') { $('eSplit').innerHTML = chipsE(d.among, 'data-am'); return }
-  const un = d.items.filter(it => !(it.who && it.who.length)).length;
-  $('eSplit').innerHTML = (un && d.items.length ? `<div class="note" style="color:var(--warn)">还有 ${un} 项没选人（虚线框），没选的会按全员平分</div>` : '') +
-    d.items.map((it, i) => `<div class="item${it.who && it.who.length ? '' : ' un'}"><div class="h"><input class="in" data-iname="${i}" value="${esc(it.name)}" placeholder="项目" aria-label="项目名称"><input class="in pr num" data-iprice="${i}" inputmode="decimal" value="${esc(it.priceStr)}" placeholder="0.00" aria-label="金额"><button class="x" type="button" data-idel="${i}" aria-label="删除这一项">×</button></div>${it.zh ? `<div class="zh">${esc(it.zh)}</div>` : ''}${chipsE(it.who || [], 'data-wp="' + i + '" data-iw')}</div>`).join('') +
+  const d = D, P = cfg().people;
+  if (d.mode !== 'items') { $('eSplit').innerHTML = chipsE(d.among, 'data-am') + (d.items.length ? `<button class="btn sm" type="button" data-m="items" style="margin-top:10px">改回按每一项点选（${d.items.length} 项）</button>` : ''); return }
+  if (!P.some(p => p.id === d._pick)) d._pick = P[0].id;
+  const pk = d._pick, pn = pname(pk), un = d.items.filter(it => !(it.who && it.who.length)).length;
+  $('eSplit').innerHTML = `<div class="pickbar"><div class="lbl">先选人，再点属于他/她的项目（一项可以点给好几个人，他们平分这一项）</div>
+    <div class="chips">${P.map(p => `<button class="chip pk" type="button" data-ppick="${esc(p.id)}" aria-pressed="${p.id === pk}">${esc(p.name)} <small class="num" data-pt="${esc(p.id)}"></small></button>`).join('')}</div>
+    <div class="btns" style="margin-top:8px"><button class="btn sm" type="button" data-allmine>剩下没点的都给${esc(pn)}</button><button class="btn sm" type="button" data-allshare>全部平分</button><button class="btn sm" type="button" data-clearwho>清空重选</button></div>
+    <div class="note" id="eUn" style="color:var(--warn)">${un ? `还有 ${un} 项没点（虚线框），没点的按全员平分` : ''}</div></div>` +
+    d.items.map((it, i) => { const w = it.who || [], on = w.includes(pk);
+      return `<div class="item tap${w.length ? '' : ' un'}${on ? ' sel' : ''}" data-row="${i}"><div class="h"><button class="tick" type="button" data-tick="${i}" aria-pressed="${on}" aria-label="${on ? '取消' : '算给'}${esc(pn)}：${esc(it.name)}">✓</button><input class="in" data-iname="${i}" value="${esc(it.name)}" placeholder="项目" aria-label="项目名称"><input class="in pr num" data-iprice="${i}" inputmode="decimal" value="${esc(it.priceStr)}" placeholder="0.00" aria-label="金额"><button class="x" type="button" data-idel="${i}" aria-label="删除这一项">×</button></div>
+      <div class="who">${it.zh ? `<span class="zh">${esc(it.zh)}</span>` : ''}<span class="wh">${w.length ? '👤 ' + esc(w.length >= P.length ? '全员' : w.map(pname).join('、')) : '未点 · 按全员平分'}</span></div></div>` }).join('') +
     `<button class="btn" type="button" id="addItem" style="width:100%;margin-top:4px">＋ 添加一项</button><div class="note num" id="eDiff"></div>`;
 }
 function drawShares() {
@@ -522,6 +531,7 @@ function drawShares() {
   if (d.mode === 'items') { d.items.forEach(it => it.cents = toCents(it.priceStr)); const sum = d.items.reduce((s, it) => s + it.cents, 0), df = d.total - sum, el = $('eDiff');
     if (el) el.innerHTML = !d.items.length ? '' : df === 0 ? '<span class="pos">各项加起来正好等于总额 ✓</span>' : `各项合计 ${esc(fmt(sum, d.cur))}，与总额相差 ${esc(fmt(df, d.cur))}，差额（小费、折扣等）按各人比例分摊${d.total ? '' : '（请填写实付总额）'}` }
   const sh = shares(d);
+  document.querySelectorAll('[data-pt]').forEach(el => { const c = sh[el.dataset.pt] || 0; el.textContent = c ? fmt(c, d.cur) : '' });
   $('eShares').innerHTML = cfg().people.map(p => `<div class="share num"><span>${esc(p.name)}</span><span>${esc(fmt(sh[p.id] || 0, d.cur))} · ${esc(fmtY((sh[p.id] || 0) / 100 * rr))}</span></div>`).join('');
   LS.set('trip.draft', D);
 }
@@ -531,13 +541,20 @@ $('sBody').addEventListener('input', e => { if (ui.sheet !== 'exp' || !D) return
   else if (t.dataset.iname != null) d.items[+t.dataset.iname].name = t.value; else if (t.dataset.iprice != null) d.items[+t.dataset.iprice].priceStr = t.value; else return;
   drawShares() });
 $('sBody').addEventListener('change', e => { if (ui.sheet === 'exp' && e.target.id === 'ePayer') { D.payer = e.target.value; LS.set('trip.draft', D) } });
-$('sBody').addEventListener('click', e => { if (ui.sheet !== 'exp' || !D) return; const d = D, b = e.target.closest('button'); if (!b) return;
+$('sBody').addEventListener('click', e => { if (ui.sheet !== 'exp' || !D) return; const d = D, b = e.target.closest('button');
+  const row = e.target.closest('[data-row]');
+  if (row && !e.target.closest('input') && (!b || b.dataset.tick != null)) { const it = d.items[+row.dataset.row]; it.who = (it.who || []).includes(d._pick) ? it.who.filter(x => x !== d._pick) : [...(it.who || []), d._pick]; drawSplit(); drawShares(); return }
+  if (!b) return;
+  if (b.dataset.ppick) { d._pick = b.dataset.ppick; drawSplit(); drawShares(); return }
+  if (b.dataset.allmine != null) { d.items.forEach(it => { if (!(it.who && it.who.length)) it.who = [d._pick] }); drawSplit(); drawShares(); return }
+  if (b.dataset.clearwho != null) { d.items.forEach(it => it.who = []); drawSplit(); drawShares(); return }
+  if (b.dataset.allshare != null) { d.mode = 'equal'; d.among = cfg().people.map(p => p.id); document.querySelectorAll('#eMode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === 'equal')); drawSplit(); drawShares(); return }
   if (b.id === 'ePaste') { d._scanOpen = !d._scanOpen; $('ePasteBox').classList.toggle('hide', !d._scanOpen); if (d._scanOpen) $('eRaw').focus(); return }
   if (b.id === 'ePhoto') { if (!LS.raw('trip.claudeKey')) { d._msg = '拍照识别需要在「设置」里填 Claude API 密钥；不填的话请用「粘贴小票文字」。'; drawEd(); return } $('photoFile').click(); return }
   if (b.id === 'eParse') { applyReceipt(parseReceiptText(d._raw || ''), '粘贴'); return }
   if (b.dataset.choose) { d.mode = b.dataset.choose; d._choose = false; if (d.mode === 'equal') d.among = cfg().people.map(p => p.id); d._msg = d.mode === 'items' ? '点每一项下面的名字，选这项是谁的（可以多选，多人会平分这一项）。' : '已设为全部平分，可以在下面去掉不参与的人。'; drawEd(); return }
   if (b.dataset.c) { d.cur = b.dataset.c; d.rate = cfg().rates[d.cur]; drawEd(); return }
-  if (b.dataset.m) { d.mode = b.dataset.m; if (d.mode === 'items' && !d.items.length) d.items.push({ name: '', priceStr: '', cents: 0, who: [] }); drawSplit(); drawShares(); return }
+  if (b.dataset.m) { d.mode = b.dataset.m; document.querySelectorAll('#eMode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === d.mode)); if (d.mode === 'items' && !d.items.length) d.items.push({ name: '', priceStr: '', cents: 0, who: [] }); drawSplit(); drawShares(); return }
   if (b.dataset.am) { d.among = toggleIn(d.among, b.dataset.am); drawSplit(); drawShares(); return }
   if (b.dataset.iw != null) { const it = d.items[+b.dataset.wp]; it.who = toggleIn(it.who || [], b.dataset.iw); drawSplit(); drawShares(); return }
   if (b.dataset.idel != null) { d.items.splice(+b.dataset.idel, 1); drawSplit(); drawShares(); return }
@@ -581,7 +598,7 @@ function applyReceipt(v, how) {
   if (v?.date && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) d.date = v.date;
   if (!d.title) d.title = [v?.merchant_zh, v?.merchant].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ').slice(0, 60);
   if (typeof v?.total === 'number' && isFinite(v.total)) d.totalStr = v.total.toFixed(2);
-  if (items.length) { d.items = items.map(it => ({ name: String(it.name ?? '').slice(0, 80), zh: String(it.zh ?? '').slice(0, 40), priceStr: (Number(it.price) || 0).toFixed(2), cents: 0, who: [] })); d._choose = true; d._scanOpen = false; d._msg = `${how}识别完成，请核对每一项的金额。` }
+  if (items.length) { d.items = items.map(it => ({ name: String(it.name ?? '').slice(0, 80), zh: String(it.zh ?? '').slice(0, 40), priceStr: (Number(it.price) || 0).toFixed(2), cents: 0, who: [] })); d.mode = 'items'; d._choose = false; d._pick = cfg().people[0].id; d._scanOpen = false; d._msg = `${how}识别出 ${items.length} 项。下面先选人，再点他/她的项目；也可以点「全部平分」。记得核对金额。` }
   else d._msg = '没认出具体项目。可以手动添加，或重新拷贝小票文字再试。';
   drawEd();
 }
@@ -653,7 +670,7 @@ function initMap() {
     map.addLayer({ id: 'route-straight', type: 'line', source: 'route', filter: ['==', ['get', 'straight'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 3, 'line-dasharray': [2, 2] } });
     mapStyleReady = true; drawMap(true);
   });
-  let poiT; map.on('moveend', () => { if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) { clearTimeout(poiT); poiT = setTimeout(() => loadPois(false), 700) } });
+  let poiT; map.on('moveend', () => { updateGBtn(); if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) { clearTimeout(poiT); poiT = setTimeout(() => loadPois(false), 700) } });
 }
 function clearMarkers() { markers.forEach(m => m.remove()); markers = [] }
 function pinEl(cls, txt, bg, label) { const el = document.createElement('div'); el.className = 'pin ' + cls; if (bg) el.style.background = bg; el.textContent = txt; el.setAttribute('role', 'button'); el.setAttribute('aria-label', label || txt); return el }
@@ -668,8 +685,8 @@ function dayPoints(d) {
   if (st && st.lat != null) pts.push({ kind: 'stay', o: st, lat: st.lat, lng: st.lng, label: '今晚住' });
   return pts;
 }
-function planPop(p) { const pl = p.place || {}, ty = TYPES[p.type] || TYPES.other; return `<div class="pp"><b>${ty.ic} ${esc(p.title || pl.name)}</b><div class="m">第${dayNo(p.date)}天 · ${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? '–' + esc(p.end) : '')}${pl.address ? '<br>' + esc(pl.address) : ''}</div><div class="btns"><a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-plan="${esc(p.id)}">修改</button></div></div>` }
-function stayPop(s, lbl) { return `<div class="pp"><b>🏨 ${esc(s.name)}</b><div class="m">${esc(lbl || '')} · ${esc(md(s.from))}–${esc(md(s.to))} · ${s.booked ? '已订' : '未订'}<br>${esc(s.address || '')}</div><div class="btns"><a class="btn" href="${esc(gnav(s))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-stay="${esc(s.id)}">修改</button></div></div>` }
+function planPop(p) { const pl = p.place || {}, ty = TYPES[p.type] || TYPES.other; return `<div class="pp"><b>${ty.ic} ${esc(p.title || pl.name)}</b><div class="m">第${dayNo(p.date)}天 · ${p.anytime ? '任意时间' : esc(p.start || '') + (p.end ? '–' + esc(p.end) : '')}${pl.address ? '<br>' + esc(pl.address) : ''}</div><div class="btns"><a class="btn" href="${esc(gmaps({ ...pl, name: pl.name || p.title }))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(pl))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-plan="${esc(p.id)}">修改</button></div></div>` }
+function stayPop(s, lbl) { return `<div class="pp"><b>🏨 ${esc(s.name)}</b><div class="m">${esc(lbl || '')} · ${esc(md(s.from))}–${esc(md(s.to))} · ${s.booked ? '已订' : '未订'}<br>${esc(s.address || '')}</div><div class="btns"><a class="btn" href="${esc(gmaps(s))}" target="_blank" rel="noopener">谷歌地图</a><a class="btn" href="${esc(gnav(s))}" target="_blank" rel="noopener">导航</a><button class="btn" data-edit-stay="${esc(s.id)}">修改</button></div></div>` }
 let routeSeq = 0;
 async function drawMap(doFit) {
   if (!map || !mapStyleReady) return;
@@ -677,6 +694,7 @@ async function drawMap(doFit) {
   if (!ui.day || !days().includes(ui.day)) pickDefaultDay();
   $('mDayLbl').textContent = `第${dayNo(ui.day)}天 · ${md(ui.day)} ${WK[parseD(ui.day).getDay()]}`;
   document.querySelector('.mday').classList.toggle('hide', mapCat !== 'day');
+  updateGBtn();
   clearMarkers(); setRoute([]); mapMsg('');
   if (mapCat === 'day') {
     const pts = dayPoints(ui.day); let n = 0;
@@ -739,6 +757,13 @@ $('mapResults').addEventListener('click', e => { const b = e.target.closest('[da
   searchMk = new maplibregl.Marker({ element: pinEl('poi', '●', '#1d4ed8', r.name) }).setLngLat([r.lng, r.lat]).setPopup(pop).addTo(map);
   map.flyTo({ center: [r.lng, r.lat], zoom: 15 }); setTimeout(() => { if (!pop.isOpen()) searchMk.togglePopup() }, 700) });
 let searchMk = null;
+function updateGBtn() {
+  const a = $('mGoogle'); if (!a || !map) return; let href = '', txt = '在谷歌地图打开';
+  if (mapCat === 'day') { const pts = dayPoints(ui.day); href = pts.length ? groute(pts) : ''; txt = pts.length >= 2 ? '谷歌地图看路线' : '在谷歌地图打开' }
+  else if (CATZH[mapCat]) { const c = map.getCenter(); href = `https://www.google.com/maps/search/${encodeURIComponent({ sights: 'tourist attractions', hotels: 'hotels', food: 'restaurants', cafe: 'cafes' }[mapCat])}/@${c.lat.toFixed(5)},${c.lng.toFixed(5)},${Math.round(map.getZoom())}z`; txt = '谷歌地图里找' + CATZH[mapCat] }
+  if (!href) { const c = map.getCenter(); href = `https://www.google.com/maps/@${c.lat.toFixed(5)},${c.lng.toFixed(5)},${Math.round(map.getZoom())}z` }
+  a.href = href; a.textContent = 'G ' + txt;
+}
 document.addEventListener('click', e => { if (e.target.closest('.maplibregl-popup [data-edit-plan],.maplibregl-popup [data-edit-stay]')) markers.forEach(m => m.getPopup()?.remove()) }, true);
 
 /* ---------- boot ---------- */
