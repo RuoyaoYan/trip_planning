@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iter": 600000,
+ "salt": "44f6SuWTmibstiddJEi2mg==",
+ "iv": "oVkmQsN12Mc7OjmA",
+ "ct": "ZRbPCukqf0K7N3WyhmYF+h2NQlkdmle4fsbrGgRVlIpaw0WUT0p8t5Hgw+WygnRB2UvOM2k9FVhbrRq8ki/6j1nb5R5lywkoMKGTOkuphnx2hirGhQWTAyx9hFkuHug4p3Qg5uuoS69PKajw5d8Ho8qfDTRtWDNcioe/vWaTv8wkIB+iRgaWoprjZOjpEwe2QzszU08IUte2hl1x/tolnr37JXaYlrl3g5iEPZ2+LaYrDLg1+88/wc/p1Q==",
+ "keys": [
+  "github",
+  "claude"
+ ],
+ "updated": "2026-12-19T12:08:30.011Z"
+}
