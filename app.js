@@ -648,7 +648,8 @@ function initMap() {
     for (const l of map.getStyle().layers) if (l.type === 'symbol' && l['source-layer'] === 'place') { try { map.setLayoutProperty(l.id, 'text-field', ['case', ['all', ['has', 'name:zh'], ['!=', ['get', 'name:zh'], ['get', 'name']]], ['concat', ['get', 'name:zh'], '\n', ['get', 'name']], ['get', 'name']]) } catch {} }
     map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': .9 } });
-    map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 4, 'line-dasharray': ['case', ['==', ['get', 'straight'], true], ['literal', [1, 1.5]], ['literal', [1, 0]]] } });
+    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['!=', ['get', 'straight'], true], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 4 } });
+    map.addLayer({ id: 'route-straight', type: 'line', source: 'route', filter: ['==', ['get', 'straight'], true], layout: { 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#0b5d63'], 'line-width': 3, 'line-dasharray': [2, 2] } });
     mapStyleReady = true; drawMap(true);
   });
   map.on('moveend', () => { if (['sights', 'hotels', 'food', 'cafe'].includes(mapCat)) loadPois(false) });
@@ -697,14 +698,18 @@ async function drawMap(doFit) {
 const OVQ = { sights: '[tourism~"^(attraction|museum|viewpoint|gallery|zoo|theme_park)$"];nwr(around:R,LAT,LNG)[historic~"^(castle|monument|memorial|ruins)$"]', hotels: '[tourism~"^(hotel|hostel|guest_house|apartment)$"]', food: '[amenity~"^(restaurant|biergarten)$"]', cafe: '[amenity~"^(cafe|ice_cream)$"]' };
 const CATZH = { sights: '景点', hotels: '酒店', food: '餐厅', cafe: '咖啡' };
 async function loadPois(fromClick) {
-  const cat = mapCat; if (map.getZoom() < 12.5) { clearMarkers(); mapMsg('放大到城市里，才能看到附近的' + CATZH[cat]); return }
+  const cat = mapCat; if (map.getZoom() < 12) { clearMarkers(); mapMsg('放大到城市里，才能看到附近的' + CATZH[cat]); return }
   const c = map.getCenter(), R = Math.min(2500, Math.round(40000000 / Math.pow(2, map.getZoom()) * 0.9)); const key = cat + ':' + c.lat.toFixed(3) + ',' + c.lng.toFixed(3) + ':' + R;
   mapMsg('正在找附近的' + CATZH[cat] + '…');
   let els = poiCache[key];
   if (!els) { try { const body = '[out:json][timeout:20];(nwr(around:R,LAT,LNG)' + OVQ[cat] + ';);out center 80;';
       const q = body.replace(/R/g, R).replace(/LAT/g, c.lat.toFixed(5)).replace(/LNG/g, c.lng.toFixed(5));
-      const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-      if (!r.ok) throw 0; els = (await r.json()).elements || []; poiCache[key] = els } catch { if (mapCat === cat) mapMsg('暂时查不到，稍后再试'); return } }
+      els = null;
+      for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
+        try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
+          const r = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac.signal }); clearTimeout(tm);
+          if (r.ok) { els = (await r.json()).elements || []; break } } catch {} }
+      if (!els) throw 0; poiCache[key] = els } catch { if (mapCat === cat) mapMsg('暂时查不到，稍后再试'); return } }
   if (mapCat !== cat) return;
   clearMarkers();
   const list = els.map(e => ({ id: 'osm-' + e.type + e.id, name: e.tags?.name || '', zh: e.tags?.['name:zh'] || '', lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon, cat, address: [e.tags?.['addr:street'], e.tags?.['addr:housenumber'], e.tags?.['addr:city']].filter(Boolean).join(' '), web: e.tags?.website || '', stars: e.tags?.stars || '', cuisine: e.tags?.cuisine || '' })).filter(p => p.name && p.lat != null);
@@ -720,17 +725,20 @@ function wirePoiPop(popup, p) {
     if (p.cat === 'hotels') openStay(null, { from: d, name: p.name, address: p.address, lat: p.lat, lng: p.lng }); else openPlan(null, { date: d, title: p.zh && p.zh !== p.name ? p.zh + ' ' + p.name : p.name, type: { sights: 'sight', food: 'food', cafe: 'cafe' }[p.cat] || 'other', place }) };
   el.querySelector('[data-save]').onclick = e => { const on = live('saved').some(s => s.id === p.id); if (on) removeItem('saved', p.id, '取消收藏：' + p.name); else upsert('saved', { id: p.id, name: p.name, zh: p.zh || '', lat: p.lat, lng: p.lng, cat: p.cat || 'sights', address: p.address || '', web: p.web || '' }, '收藏：' + p.name); e.target.textContent = on ? '☆ 收藏' : '★ 已收藏' };
 }
-$('mapCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; mapCat = b.dataset.cat; $('mapResults').classList.add('hide'); drawMap(true) });
+$('mapCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; mapCat = b.dataset.cat; if (searchMk && ['day', 'all', 'saved'].includes(mapCat)) { searchMk.remove(); searchMk = null } $('mapResults').classList.add('hide'); drawMap(true) });
 $('mPrev').onclick = () => { const ds = days(), i = ds.indexOf(ui.day); if (i > 0) { ui.day = ds[i - 1]; drawMap(true) } };
 $('mNext').onclick = () => { const ds = days(), i = ds.indexOf(ui.day); if (i < ds.length - 1) { ui.day = ds[i + 1]; drawMap(true) } };
-$('mapSearch').addEventListener('submit', async e => { e.preventDefault(); const q = $('mapQ').value.trim(); if (!q || !map) return; $('mapQ').blur(); const box = $('mapResults'); box.classList.remove('hide'); box.innerHTML = '<div class="res">搜索中…</div>';
+$('mapSearch').addEventListener('submit', async e => { e.preventDefault(); const q = $('mapQ').value.trim(); if (!q || !map) return; $('mapQ').blur(); const box = $('mapResults'); box.classList.remove('hide'); mapMsg(''); box.innerHTML = '<div class="res">搜索中…</div>';
   const b = map.getBounds(); try { const rs = await geoSearch(q, { w: b.getWest(), n: b.getNorth(), e: b.getEast(), s: b.getSouth() }); mapRes = rs;
     box.innerHTML = rs.length ? rs.map((r, i) => `<button class="res" data-mr="${i}"><b>${esc(r.name)}</b>${r.zh ? ' ' + esc(r.zh) : ''}<small>${esc(r.address)}</small></button>`).join('') + '<button class="res" data-mr="x" style="text-align:center;color:var(--mute)">关闭</button>' : '<button class="res" data-mr="x">没找到，换个写法试试（当地语言或英文更准）· 关闭</button>' } catch { box.innerHTML = '<button class="res" data-mr="x">搜索失败 · 关闭</button>' } });
 let mapRes = [];
 $('mapResults').addEventListener('click', e => { const b = e.target.closest('[data-mr]'); if (!b) return; $('mapResults').classList.add('hide'); if (b.dataset.mr === 'x') return;
   const r = mapRes[+b.dataset.mr]; const c = r.cat || ''; const cat = /hotel|hostel|guest_house|apartment/.test(c) ? 'hotels' : /restaurant|fast_food|biergarten|pub|bar/.test(c) ? 'food' : /cafe/.test(c) ? 'cafe' : 'sights';
   const p = { id: 'osm-q' + r.lat.toFixed(5) + r.lng.toFixed(5), name: r.name, zh: r.zh, lat: r.lat, lng: r.lng, cat, address: r.address, web: '' };
-  map.flyTo({ center: [r.lng, r.lat], zoom: 15 }); const m = addMarker(r.lng, r.lat, pinEl('poi', '●', '#1d4ed8', r.name), poiPop(p), pp => wirePoiPop(pp, p)); setTimeout(() => m.togglePopup(), 600) });
+  if (searchMk) searchMk.remove(); const pop = new maplibregl.Popup({ offset: 18, maxWidth: '280px' }).setHTML(poiPop(p)); pop.on('open', () => wirePoiPop(pop, p));
+  searchMk = new maplibregl.Marker({ element: pinEl('poi', '●', '#1d4ed8', r.name) }).setLngLat([r.lng, r.lat]).setPopup(pop).addTo(map);
+  map.flyTo({ center: [r.lng, r.lat], zoom: 15 }); setTimeout(() => { if (!pop.isOpen()) searchMk.togglePopup() }, 700) });
+let searchMk = null;
 document.addEventListener('click', e => { if (e.target.closest('.maplibregl-popup [data-edit-plan],.maplibregl-popup [data-edit-stay]')) markers.forEach(m => m.getPopup()?.remove()) }, true);
 
 /* ---------- boot ---------- */
