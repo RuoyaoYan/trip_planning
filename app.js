@@ -354,9 +354,13 @@ function renderSet() {
   <div class="note">在 GitHub → Settings → Developer settings → Fine-grained tokens 新建：Repository access 只选 ${GH.repo}，Permissions 里 Contents 选 Read and write。</div>
   <div class="btns"><button class="btn sm" id="saveTok">保存并测试</button>${token() ? '<button class="btn sm dang" id="clrTok">从本机移除</button>' : ''}</div><div class="note" id="tokMsg"></div>
   <div class="note">爸妈只看不改：把 <a href="${site}" target="_blank" rel="noopener">${site}</a> 发给他们即可（不填令牌就是只读）。注意仓库是公开的，任何拿到链接的人都能看到内容。</div></div>
-  <h2>拍照识别小票（可选）</h2><div class="card">不填也能用「粘贴小票文字」。填了 Claude API 密钥后，可以直接拍照识别并翻译成中文，按用量付费。
-  <label class="f"><span>Claude API 密钥（只存在这台设备上）</span><input class="in" id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.claudeKey') ? '已填写 · 留空则不改' : 'sk-ant-…'}"></label>
-  <div class="btns"><button class="btn sm" id="saveKey">保存</button>${LS.raw('trip.claudeKey') ? '<button class="btn sm dang" id="clrKey">从本机移除</button>' : ''}</div></div>
+  <h2>拍照识别小票</h2><div class="card">拍照后自动认出每一项并翻译成中文。推荐用 <b>Gemini</b>（Google 的 AI，有免费额度）：
+  <ol class="steps"><li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>，用 Google 账号登录</li><li>点「Create API key」，复制生成的密钥</li><li>粘贴到下面，点「保存并测试」</li></ol>
+  <label class="f"><span>Gemini API 密钥（只存在这台设备上）</span><input class="in" id="sGem" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.geminiKey') ? '已填写 · 留空则不改' : '粘贴密钥'}"></label>
+  <div class="btns"><button class="btn sm" id="saveGem">保存并测试</button>${LS.raw('trip.geminiKey') ? '<button class="btn sm dang" id="clrGem">从本机移除</button>' : ''}</div><div class="note" id="gemMsg"></div>
+  <div class="note">免费额度下，Google 可能用这些请求改进产品，小票内容会发给 Google。不想用 Gemini 也可以填 Claude API 密钥（按用量付费，Claude Pro 订阅不包含）；两个都填时用 Gemini。</div>
+  <details><summary>改用 Claude API 密钥</summary><label class="f"><span>Claude API 密钥</span><input class="in" id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.claudeKey') ? '已填写 · 留空则不改' : 'sk-ant-…'}"></label>
+  <div class="btns"><button class="btn sm" id="saveKey">保存</button>${LS.raw('trip.claudeKey') ? '<button class="btn sm dang" id="clrKey">从本机移除</button>' : ''}</div></details></div>
   <h2>备份</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn sm" id="dlJson">下载备份 (JSON)</button><button class="btn sm" id="dlCsv">下载账目表格 (CSV)</button><button class="btn sm" id="imp">从备份恢复</button></div><div class="note" id="bkMsg"></div></div>`;
 }
 function readSet(c) {
@@ -564,7 +568,7 @@ function openExpense(d, isNew) {
 }
 function chipsE(sel, attr) { const P = cfg().people, allOn = P.every(p => sel.includes(p.id)); return `<div class="chips"><button class="chip all" type="button" ${attr}="__all" aria-pressed="${allOn}">全员</button>${P.map(p => `<button class="chip" type="button" ${attr}="${esc(p.id)}" aria-pressed="${sel.includes(p.id)}">${esc(p.name)}</button>`).join('')}</div>` }
 function drawEd() {
-  const d = D, P = cfg().people, hasKey = !!LS.raw('trip.claudeKey');
+  const d = D, P = cfg().people, hasKey = hasScanKey();
   $('ed').innerHTML = `
   <div class="btns" style="margin-top:0"><button class="btn" type="button" id="ePaste" style="flex:1">${I('clip')}粘贴小票文字</button><button class="btn" type="button" id="ePhoto" style="flex:1">${I('camera')}拍照识别${hasKey ? '' : '（需密钥）'}</button></div>
   <div id="ePasteBox" class="${d._scanOpen ? '' : 'hide'}"><div class="note">在「相机」或「照片」里打开小票照片 → 长按文字 → 全选 → 拷贝，再粘贴到这里。</div><textarea class="in" id="eRaw" placeholder="把小票文字粘贴到这里">${esc(d._raw || '')}</textarea><div class="btns"><button class="btn pri" type="button" id="eParse">识别</button></div></div>
@@ -622,7 +626,7 @@ $('sBody').addEventListener('click', e => { if (ui.sheet !== 'exp' || !D) return
   if (b.dataset.clearwho != null) { d.items.forEach(it => it.who = []); drawSplit(); drawShares(); return }
   if (b.dataset.allshare != null) { d.mode = 'equal'; d.among = cfg().people.map(p => p.id); document.querySelectorAll('#eMode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === 'equal')); drawSplit(); drawShares(); return }
   if (b.id === 'ePaste') { d._scanOpen = !d._scanOpen; $('ePasteBox').classList.toggle('hide', !d._scanOpen); if (d._scanOpen) $('eRaw').focus(); return }
-  if (b.id === 'ePhoto') { if (!LS.raw('trip.claudeKey')) { d._msg = '拍照识别需要在「设置」里填 Claude API 密钥；不填的话请用「粘贴小票文字」。'; drawEd(); return } $('photoFile').click(); return }
+  if (b.id === 'ePhoto') { if (!hasScanKey()) { d._msg = '拍照识别需要先在「设置」（右上角齿轮）里填一个免费的 Gemini API 密钥；没填的话请用「粘贴小票文字」。'; drawEd(); return } $('photoFile').click(); return }
   if (b.id === 'eParse') { applyReceipt(parseReceiptText(d._raw || ''), '粘贴'); return }
   if (b.dataset.choose) { d.mode = b.dataset.choose; d._choose = false; if (d.mode === 'equal') d.among = cfg().people.map(p => p.id); d._msg = d.mode === 'items' ? '点每一项下面的名字，选这项是谁的（可以多选，多人会平分这一项）。' : '已设为全部平分，可以在下面去掉不参与的人。'; drawEd(); return }
   if (b.dataset.c) { d.cur = b.dataset.c; d.rate = cfg().rates[d.cur]; drawEd(); return }
@@ -683,18 +687,34 @@ async function shrink(file) {
   const s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .85).split(',')[1];
 }
+const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+const hasScanKey = () => !!(LS.raw('trip.geminiKey') || LS.raw('trip.claudeKey'));
+async function scanGemini(data) {
+  let last = '';
+  for (const model of GEMINI_MODELS) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': LS.raw('trip.geminiKey'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data } }, { text: CLAUDE_PROMPT }] }], generationConfig: { responseMimeType: 'application/json' } }) });
+    if (r.status === 404) { last = '模型不可用'; continue }
+    if (!r.ok) { const e = new Error(r.status === 400 || r.status === 403 ? 'Gemini 密钥无效，请在设置里检查' : r.status === 429 ? '今天的免费次数用完了，或请求太快，稍后再试' : 'Gemini 出错（' + r.status + '）'); throw e }
+    const j = await r.json(); return (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+  }
+  throw new Error(last || '识别失败');
+}
+async function scanClaude(data) {
+  const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': LS.raw('trip.claudeKey'), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 3000, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }, { type: 'text', text: CLAUDE_PROMPT }] }] }) });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Claude 密钥无效，请在设置里检查' : r.status === 429 ? '请求太频繁或额度不足，稍后再试' : 'Claude 出错（' + r.status + '）');
+  const j = await r.json(); return (j.content || []).map(c => c.text || '').join('');
+}
 $('photoFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f || !D) return; const d = D;
-  d._msg = '正在识别小票…（约 10–30 秒）'; drawEd();
+  d._msg = '正在识别小票…（约 5–30 秒）'; drawEd();
   try {
     const data = await shrink(f);
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': LS.raw('trip.claudeKey'), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 3000, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }, { type: 'text', text: CLAUDE_PROMPT }] }] }) });
+    const txt = LS.raw('trip.geminiKey') ? await scanGemini(data) : await scanClaude(data);
     if (D !== d) return;
-    if (!r.ok) { d._msg = r.status === 401 ? 'API 密钥无效，请在设置里检查。' : r.status === 429 ? '请求太频繁或额度不足，稍后再试。' : '识别失败（' + r.status + '），可以改用粘贴文字。'; drawEd(); return }
-    const j = await r.json(); const txt = (j.content || []).map(c => c.text || '').join(''); const m = txt.match(/\{[\s\S]*\}/);
-    applyReceipt(m ? JSON.parse(m[0]) : null, '拍照');
-  } catch { if (D === d) { d._msg = '识别失败，请重拍（拍平、光线亮一点），或改用粘贴文字。'; drawEd() } }
+    const m = txt.match(/\{[\s\S]*\}/); applyReceipt(m ? JSON.parse(m[0]) : null, '拍照');
+  } catch (err) { if (D === d) { d._msg = (err && err.message && !/JSON|Unexpected/.test(err.message) ? err.message + '。' : '识别失败，请重拍（拍平、光线亮一点）。') + '也可以改用粘贴文字。'; drawEd() } }
 });
 
 /* ---------- settings events ---------- */
@@ -716,6 +736,11 @@ $('setv').addEventListener('click', async e => {
   if (b.id === 'clrTok') { LS.setRaw('trip.token', ''); renderSet(); renderSync(); return }
   if (b.id === 'saveKey') { const v = $('sKey').value.trim(); if (v) LS.setRaw('trip.claudeKey', v); toast(v ? '已保存在本机' : '没有改动'); renderSet(); return }
   if (b.id === 'clrKey') { LS.setRaw('trip.claudeKey', ''); renderSet(); return }
+  if (b.id === 'clrGem') { LS.setRaw('trip.geminiKey', ''); renderSet(); return }
+  if (b.id === 'saveGem') { const v = $('sGem').value.trim(); if (v) LS.setRaw('trip.geminiKey', v); $('sGem').value = ''; if (!LS.raw('trip.geminiKey')) { $('gemMsg').textContent = '请先粘贴密钥'; return } $('gemMsg').textContent = '测试中…';
+    try { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': LS.raw('trip.geminiKey') } }); if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? '密钥无效' : '无法连接（' + r.status + '）');
+      const j = await r.json(); const names = (j.models || []).map(m => m.name.replace('models/', '')); const ok = GEMINI_MODELS.find(m => names.includes(m));
+      renderSet(); $('gemMsg').textContent = ok ? '✓ 可以用了（模型 ' + ok + '），在「记一笔」里点「拍照识别」' : '✓ 密钥有效，但没找到预期的模型，识别时会自动尝试' } catch (err) { renderSet(); $('gemMsg').textContent = '✗ ' + (err.message || err) } return }
   if (b.id === 'dlJson') { download(JSON.stringify(S, null, 1), '旅行备份-' + today() + '.json', 'application/json'); return }
   if (b.id === 'dlCsv') { const P = cfg().people, q = s => '"' + String(s).replace(/"/g, '""') + '"';
     const rows = [['日期', '名称', '币种', '金额', '汇率', '人民币', '付款人', ...P.map(p => p.name + '(原币)'), ...P.map(p => p.name + '(人民币)')].map(q).join(',')];
