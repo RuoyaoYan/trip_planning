@@ -196,3 +196,8 @@ body.maptab #mapWrap{height:calc(100dvh - 44px - 53px - env(safe-area-inset-top)
 .item .who .zh{margin:0}
 .item .who .wh{margin-left:auto;text-align:end}
 .item.sel .who .wh{color:var(--acc);font-weight:600}
+.tr{display:flex;align-items:center;gap:6px}
+#gear{border:0;background:none;color:#fff;opacity:.75;font-size:18px;width:36px;height:36px;margin-right:-8px;border-radius:50%}
+#gear[aria-pressed=true]{opacity:1;background:#ffffff26}
+.sethead{display:flex;align-items:center;gap:12px;margin:4px 0}
+.sethead b{font-size:18px}

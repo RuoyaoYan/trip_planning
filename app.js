@@ -166,7 +166,7 @@ function settlements(st) {
 }
 
 /* ---------- UI state ---------- */
-const ui = { tab: LS.get('trip.tab', 'plan'), pm: 'day', day: null, open: new Set(), sheet: null };
+const ui = { tab: (t => t === 'set' ? 'plan' : t)(LS.get('trip.tab', 'plan')), pm: 'day', day: null, open: new Set(), sheet: null };
 function pickDefaultDay() { const ds = days(), t = today(); ui.day = ds.includes(t) ? t : (ui.day && ds.includes(ui.day) ? ui.day : ds[0]) }
 
 /* ---------- render: plan ---------- */
@@ -275,7 +275,7 @@ function renderSum() {
 /* ---------- render: settings ---------- */
 function renderSet() {
   const c = cfg(), site = `https://${GH.owner.toLowerCase()}.github.io/${GH.repo}/`;
-  $('setv').innerHTML = `<div class="card"><label class="f"><span>旅行名称</span><input class="in" id="sTrip" value="${esc(c.trip)}"></label>
+  $('setv').innerHTML = `<div class="sethead"><button class="btn sm" id="setBack">‹ 返回</button><b>设置</b></div><div class="card"><label class="f"><span>旅行名称</span><input class="in" id="sTrip" value="${esc(c.trip)}"></label>
   <div class="two"><label class="f"><span>出发日期</span><input class="in" type="date" id="sStart" value="${esc(c.start)}"></label><label class="f"><span>最后一天</span><input class="in" type="date" id="sEnd" value="${esc(c.end)}"></label></div>
   <span class="lbl">同行的人</span>${c.people.map(p => `<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><input class="in" data-pid="${esc(p.id)}" value="${esc(p.name)}" aria-label="名字">${c.people.length > 2 ? `<button class="x" data-rmp="${esc(p.id)}" aria-label="移除 ${esc(p.name)}">×</button>` : ''}</div>`).join('')}
   <button class="btn sm" id="addP">＋ 添加一人</button></div>
@@ -313,6 +313,7 @@ function render() {
   $('tripName').textContent = cfg().trip; renderSync();
   for (const t of ['plan', 'map', 'ledger', 'sum', 'set']) $('v-' + t).classList.toggle('hide', t !== ui.tab);
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === ui.tab));
+  $('gear').setAttribute('aria-pressed', ui.tab === 'set');
   $('fab').innerHTML = FABS[ui.tab] || '';
   if (ui.tab === 'plan') renderPlan();
   if (ui.tab === 'ledger') renderLedger();
@@ -324,6 +325,8 @@ function render() {
 function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderSet(); render(); scrollTo(0, 0); if (t === 'map' && map) { setTimeout(() => { map.resize(); drawMap(true) }, 50) } }
 
 /* ---------- events: tabs + plan ---------- */
+let prevTab = 'plan';
+$('gear').onclick = () => { if (ui.tab !== 'set') { prevTab = ui.tab; setTab('set') } else setTab(prevTab) };
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab) });
 $('planMode').addEventListener('click', e => { const b = e.target.closest('[data-pm]'); if (b) { ui.pm = b.dataset.pm; renderPlan() } });
 document.addEventListener('click', e => {
@@ -629,6 +632,7 @@ $('photoFile').addEventListener('change', async e => {
 $('setv').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.m) { $('sMode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return }
+  if (b.id === 'setBack') { setTab(prevTab === 'set' ? 'plan' : prevTab); return }
   if (b.id === 'saveSet') { const c = structuredClone(cfg()); readSet(c); saveCfg(c, '修改设置'); renderSet(); toast('已保存'); return }
   if (b.id === 'addP') { const c = structuredClone(cfg()); if (c.people.length >= 8) return; readSet(c); c.people.push({ id: 'p' + uid(), name: '新成员' }); saveCfg(c, '添加成员'); renderSet(); return }
   if (b.dataset.rmp) { const id = b.dataset.rmp; if (expenses().some(x => x.payer === id || (shares(x)[id] || 0) !== 0)) { toast(pname(id) + ' 已有账目，不能移除（可以改名）'); return } const c = structuredClone(cfg()); readSet(c); c.people = c.people.filter(p => p.id !== id); saveCfg(c, '移除成员'); renderSet(); return }
