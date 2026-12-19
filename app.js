@@ -387,13 +387,13 @@ function renderSet() {
   <div class="btns"><button class="btn pri" id="saveSet">保存设置</button></div>
   <h2>换手机也能用</h2><div class="card" id="vaultCard">${vaultHTML()}</div>
   <h2>数据保存在 GitHub</h2><div class="card">所有行程和账目都存在仓库 <a href="https://github.com/${GH.owner}/${GH.repo}/blob/main/${GH.path}" target="_blank" rel="noopener">${GH.repo}/${GH.path}</a> 里，每次保存是一次提交，<a href="https://github.com/${GH.owner}/${GH.repo}/commits/main/${GH.path}" target="_blank" rel="noopener">历史记录</a>都能找回。没网时先存在本机，联网后自动上传。
-  <label class="f"><span>GitHub 访问令牌（只存在这台设备上）</span><input class="in" id="sTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${token() ? '已填写 · 留空则不改' : 'github_pat_…'}"></label>
+  <label class="f"><span>GitHub 访问令牌 · ${vaultMeta && (vaultMeta.keys || []).includes('github') ? '已加密同步到仓库，其他设备输入通行密码即可使用' : '目前只在这台设备上，可在上面「换手机也能用」里同步'}</span><input class="in" id="sTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${token() ? '已填写 · 留空则不改' : 'github_pat_…'}"></label>
   <div class="note">在 GitHub → Settings → Developer settings → Fine-grained tokens 新建：Repository access 只选 ${GH.repo}，Permissions 里 Contents 选 Read and write。</div>
   <div class="btns"><button class="btn sm" id="saveTok">保存并测试</button>${token() ? '<button class="btn sm dang" id="clrTok">从本机移除</button>' : ''}</div><div class="note" id="tokMsg"></div>
   <div class="note">爸妈只看不改：把 <a href="${site}" target="_blank" rel="noopener">${site}</a> 发给他们即可（不填令牌就是只读）。注意仓库是公开的，任何拿到链接的人都能看到内容。</div></div>
   <h2>拍照识别小票</h2><div class="card">拍照后自动认出每一项并翻译成中文。推荐用 <b>Gemini</b>（Google 的 AI，有免费额度）：
   <ol class="steps"><li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>，用 Google 账号登录</li><li>点「Create API key」，复制生成的密钥</li><li>粘贴到下面，点「保存并测试」</li></ol>
-  <label class="f"><span>Gemini API 密钥（只存在这台设备上）</span><input class="in" id="sGem" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.geminiKey') ? '已填写 · 留空则不改' : '粘贴密钥'}"></label>
+  <label class="f"><span>Gemini API 密钥 · ${vaultMeta && (vaultMeta.keys || []).includes('gemini') ? '已加密同步到仓库，其他设备输入通行密码即可使用' : '目前只在这台设备上，可在上面「换手机也能用」里同步'}</span><input class="in" id="sGem" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.geminiKey') ? '已填写 · 留空则不改' : '粘贴密钥'}"></label>
   <div class="btns"><button class="btn sm" id="saveGem">保存并测试</button>${LS.raw('trip.geminiKey') ? '<button class="btn sm dang" id="clrGem">从本机移除</button>' : ''}</div><div class="note" id="gemMsg"></div>
   <div class="note">免费额度下，Google 可能用这些请求改进产品，小票内容会发给 Google。不想用 Gemini 也可以填 Claude API 密钥（按用量付费，Claude Pro 订阅不包含）；两个都填时用 Gemini。</div>
   <details><summary>改用 Claude API 密钥</summary><label class="f"><span>Claude API 密钥</span><input class="in" id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.claudeKey') ? '已填写 · 留空则不改' : 'sk-ant-…'}"></label>
@@ -783,7 +783,7 @@ $('setv').addEventListener('click', async e => {
   if (b.id === 'saveGem') { const v = $('sGem').value.trim(); if (v) LS.setRaw('trip.geminiKey', v); $('sGem').value = ''; if (!LS.raw('trip.geminiKey')) { $('gemMsg').textContent = '请先粘贴密钥'; return } $('gemMsg').textContent = '测试中…';
     try { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': LS.raw('trip.geminiKey') } }); if (!r.ok) throw new Error(r.status === 400 || r.status === 403 ? '密钥无效' : '无法连接（' + r.status + '）');
       const j = await r.json(); const names = (j.models || []).map(m => m.name.replace('models/', '')); const ok = GEMINI_MODELS.find(m => names.includes(m));
-      renderSet(); $('gemMsg').textContent = (ok ? '✓ 可以用了（模型 ' + ok + '）' : '✓ 密钥有效') + (vaultMeta || token() ? '。想换手机也能用，在上面「换手机也能用」里加密保存一次' : '') } catch (err) { renderSet(); $('gemMsg').textContent = '✗ ' + (err.message || err) } return }
+      renderSet(); $('gemMsg').textContent = (ok ? '✓ 可以用了（模型 ' + ok + '）' : '✓ 密钥有效') + (vaultMeta || token() ? '。下一步（不用再输密钥）：往上翻到「换手机也能用」，设通行密码，点「加密并保存到仓库」' : '') } catch (err) { renderSet(); $('gemMsg').textContent = '✗ ' + (err.message || err) } return }
   if (b.id === 'dlJson') { download(JSON.stringify(S, null, 1), '旅行备份-' + today() + '.json', 'application/json'); return }
   if (b.id === 'dlCsv') { const P = cfg().people, q = s => '"' + String(s).replace(/"/g, '""') + '"';
     const rows = [['日期', '名称', '币种', '金额', '汇率', '人民币', '付款人', ...P.map(p => p.name + '(原币)'), ...P.map(p => p.name + '(人民币)')].map(q).join(',')];
