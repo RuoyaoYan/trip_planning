@@ -49,6 +49,24 @@
     "lng": 8.5622
    },
    "updatedAt": 1
+  },
+  {
+   "id": "mxue5rytty6r0",
+   "date": "2027-04-23",
+   "type": "sight",
+   "title": "罗马广场 Römerberg",
+   "start": "17:00",
+   "end": "18:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Römerberg",
+    "address": "Altstadt, Innenstadt 1, 美茵河畔法蘭克福, 黑森州, 60311, 德国;德國",
+    "lat": 50.1102096,
+    "lng": 8.6821665
+   },
+   "updatedAt": 1797683209258
   }
  ],
  "stays": [
