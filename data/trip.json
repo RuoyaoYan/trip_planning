@@ -33,24 +33,6 @@
  "expenses": [],
  "plans": [
   {
-   "id": "ts-fra",
-   "date": "2027-04-23",
-   "type": "move",
-   "title": "法兰克福机场 Frankfurt Airport",
-   "start": "15:15",
-   "end": "16:15",
-   "anytime": false,
-   "who": [],
-   "note": "",
-   "place": {
-    "name": "Frankfurt Airport",
-    "address": "60547 Frankfurt am Main, Germany",
-    "lat": 50.0379,
-    "lng": 8.5622
-   },
-   "updatedAt": 1
-  },
-  {
    "id": "mxue5rytty6r0",
    "date": "2027-04-23",
    "type": "sight",
@@ -67,6 +49,24 @@
     "lng": 8.6821665
    },
    "updatedAt": 1797683209258
+  },
+  {
+   "id": "ts-fra",
+   "date": "2027-04-23",
+   "type": "move",
+   "title": "法兰克福机场 Frankfurt Airport",
+   "start": "13:40",
+   "end": "14:10",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Flughafen Frankfurt am Main",
+    "address": "Cargo City Süd, Flughafen, Süd, 美茵河畔法蘭克福, 黑森州, 64546, 德国;德國",
+    "lat": 50.0244126,
+    "lng": 8.5552003
+   },
+   "updatedAt": 1797705033668
   }
  ],
  "stays": [
