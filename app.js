@@ -107,7 +107,8 @@ function renderSync() {
   if (syncing && syncState === 'init') { s.className = 'wait'; t.textContent = '读取中…'; return }
   if (syncState === 'notoken') { s.className = 'wait'; t.textContent = dirty ? '只存在本机 · 去设置填令牌' : '只读'; return }
   if (syncState === 'off') { s.className = 'off'; t.textContent = dirty ? '离线 · 已存本机，稍后上传' : '离线'; return }
-  if (dirty || syncing) { s.className = 'wait'; t.textContent = '上传中…'; return }
+  if (dirty) { s.className = 'wait'; t.textContent = '上传中…'; return }
+  if (syncing) { s.className = 'wait'; t.textContent = '同步中…'; return }
   s.className = ''; t.textContent = token() ? '已存到 GitHub' : '只读';
 }
 
