@@ -428,7 +428,7 @@ function render() {
   document.body.classList.toggle('maptab', ui.tab === 'map');
   if (ui.tab === 'map') { initMap(); if (['day', 'all', 'saved'].includes(mapCat)) drawMap(false) }
 }
-function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderSet(); render(); scrollTo(0, 0); if (t === 'map' && map) { setTimeout(() => { map.resize(); drawMap(true) }, 50) } }
+function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderSet(); render(); $('scroll').scrollTop = 0; if (t === 'map' && map) { setTimeout(() => { map.resize(); drawMap(true) }, 50) } }
 
 /* ---------- events: tabs + plan ---------- */
 let prevTab = 'plan';
@@ -439,7 +439,7 @@ $('planMode').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.day) { ui.day = d.day; renderPlan() }
-  else if (d.goday) { ui.day = d.goday; ui.pm = 'day'; renderPlan(); scrollTo(0, 0) }
+  else if (d.goday) { ui.day = d.goday; ui.pm = 'day'; renderPlan(); $('scroll').scrollTop = 0 }
   else if (d.editPlan) openPlan(live('plans').find(x => x.id === d.editPlan))
   else if (d.editStay) openStay(live('stays').find(x => x.id === d.editStay))
   else if (d.newStay) openStay(null, { from: d.newStay })
@@ -448,7 +448,7 @@ document.addEventListener('click', e => {
   else if (d.expPlan) { const p = live('plans').find(x => x.id === d.expPlan); if (p) openExpense(Object.assign(newExpense(), { title: p.title || p.place?.name || '', date: p.date, among: p.who && p.who.length ? p.who.slice() : cfg().people.map(x => x.id), planId: p.id }), true) }
   else if (d.expTicket) { const t = live('tickets').find(x => x.id === d.expTicket); if (t) openExpense(Object.assign(newExpense(), { title: `${TK[t.kind]?.zh || ''} ${t.from}→${t.to}`.trim(), date: t.date, among: t.who && t.who.length ? t.who.slice() : cfg().people.map(x => x.id) }), true) }
   else if (d.mapday) { ui.day = d.mapday; mapCat = 'day'; setTab('map') }
-  else if (d.mapfocus) { $('sheet').classList.add('hide'); document.body.style.overflow = ''; const p = live('plans').find(x => x.id === d.mapfocus); if (p) { ui.day = p.date; mapCat = 'day'; focusId = p.id; setTab('map') } }
+  else if (d.mapfocus) { $('sheet').classList.add('hide');  const p = live('plans').find(x => x.id === d.mapfocus); if (p) { ui.day = p.date; mapCat = 'day'; focusId = p.id; setTab('map') } }
   else if (d.fab === 'plan') openPlan(null, { date: ui.day })
   else if (d.fab === 'stay') openStay(null, { from: ui.day })
   else if (d.fab === 'ticket') openTicket(null, { date: ui.day })
@@ -488,9 +488,9 @@ function sumText() {
 let sheetSave = null, sheetDel = null, delArm = 0;
 function openSheet(title, html, onSave, onDel) {
   $('sTitle').textContent = title; $('sBody').innerHTML = html; sheetSave = onSave; sheetDel = onDel;
-  $('sDel').classList.toggle('hide', !onDel); $('sDel').textContent = '删除'; $('sheet').classList.remove('hide'); $('sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('sDel').classList.toggle('hide', !onDel); $('sDel').textContent = '删除'; $('sheet').classList.remove('hide'); $('sheet').scrollTop = 0; 
 }
-function closeSheet() { $('sheet').classList.add('hide'); document.body.style.overflow = ''; ui.sheet = null; LS.set('trip.draft', null); render() }
+function closeSheet() { $('sheet').classList.add('hide');  ui.sheet = null; LS.set('trip.draft', null); render() }
 $('sCancel').onclick = closeSheet;
 $('sSave').onclick = () => { if (sheetSave && sheetSave() !== false) closeSheet() };
 $('sDel').onclick = () => { if (Date.now() - delArm > 3000) { delArm = Date.now(); $('sDel').textContent = '再点一次删除'; setTimeout(() => $('sDel').textContent = '删除', 3000); return } delArm = 0; sheetDel && sheetDel(); closeSheet() };

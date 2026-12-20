@@ -14,14 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 </head>
 <body>
 <header id="top">
   <div class="tt"><b id="tripName">欧洲之旅</b><span class="tr"><span id="sync" class="wait"><i></i><span id="syncTxt">读取中…</span></span><button id="gear" aria-label="设置"><span class="ti" data-i="gear"></span></button></span></div>
 </header>
 
-<main>
+<div id="scroll"><main>
   <!-- 行程 -->
   <section id="v-plan">
     <div id="nextUp"></div>
@@ -63,7 +63,7 @@
 
   <!-- 设置 -->
   <section id="v-set" class="hide"><div id="setv"></div></section>
-</main>
+</main></div>
 
 <div id="fab"></div>
 
@@ -84,6 +84,6 @@
 <input type="file" id="importFile" accept="application/json,.json" class="hide">
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=13" defer></script>
 </body>
 </html>
