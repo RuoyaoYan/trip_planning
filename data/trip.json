@@ -514,6 +514,26 @@
    "booked": false,
    "note": "",
    "updatedAt": 1797731630903
+  },
+  {
+   "id": "mxv7npcihone3",
+   "kind": "train",
+   "from": "Roma Termini",
+   "to": "Interlaken Ost",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-05-04",
+   "dep": "09:19",
+   "arr": "17:54",
+   "arrOffset": 0,
+   "carrier": "",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797732799672
   }
  ],
  "saved": []
