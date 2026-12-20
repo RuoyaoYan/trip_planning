@@ -227,7 +227,7 @@ function renderNextUp() {
   const now = Date.now(), c = cfg(), startTs = tsOf(c.start), endTs = tsOf(addDays(c.end, 1));
   const evs = [];
   for (const p of live('plans')) evs.push({ s: p.anytime ? tsOf(p.date) : tsOf(p.date, p.start), e: p.anytime ? tsOf(addDays(p.date, 1)) : (p.end ? tsOf(p.date, p.end) : tsOf(p.date, p.start) + 3600e3), title: p.title, sub: p.place?.address || '', date: p.date, time: p.anytime ? '全天' : p.start, ic: (TYPES[p.type] || TYPES.other).ic, place: p.place, who: p.who });
-  for (const t of live('tickets')) evs.push({ s: tsOf(t.date, t.dep), e: tsOf(t.date, t.dep) + 3600e3, title: `${t.from || '?'} → ${t.to || '?'}`, sub: [TK[t.kind]?.zh, t.carrier, t.number].filter(Boolean).join(' · '), date: t.date, time: t.dep || '全天', ic: TK[t.kind]?.ic || '🎫', who: t.who });
+  for (const t of live('tickets')) evs.push({ s: tsOf(t.date, t.dep), e: (t.arr && t.dep ? Math.max(tsOf(addDays(t.date, t.arrOffset || 0), t.arr), tsOf(t.date, t.dep) + 1800e3) : tsOf(t.date, t.dep) + 3600e3), title: `${t.from || '?'} → ${t.to || '?'}`, sub: [TK[t.kind]?.zh, t.carrier, t.number].filter(Boolean).join(' · '), date: t.date, time: t.dep || '全天', ic: TK[t.kind]?.ic || '🎫', who: t.who });
   const nx = evs.filter(e => e.e > now).sort((a, b) => a.s - b.s)[0];
   let badge = '';
   if (now < startTs) { const n = Math.ceil((startTs - now) / 864e5); badge = `距出发还有 ${n} 天` } else if (now < endTs) badge = `旅行第 ${dayNo(today())} 天`; else badge = '旅行已结束';

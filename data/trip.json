@@ -564,37 +564,19 @@
    "id": "mxw1placa8xig",
    "date": "2027-05-05",
    "type": "sight",
-   "title": "瀑布小镇 · 施陶河瀑布 Staubbachfall",
+   "title": "瀑布小镇 劳特布龙嫩 Lauterbrunnen",
    "start": "14:30",
-   "end": "15:30",
-   "anytime": false,
-   "who": [],
-   "note": "下山到劳特布龙嫩后步行可达。",
-   "place": {
-    "name": "Staubbachfall",
-    "address": "Lauterbrunnen, 3822, 瑞士",
-    "lat": 46.5975,
-    "lng": 7.9069
-   },
-   "updatedAt": 1797783218437
-  },
-  {
-   "id": "mxw1plaejok4d",
-   "date": "2027-05-05",
-   "type": "sight",
-   "title": "特吕默尔巴赫瀑布 Trümmelbachfälle",
-   "start": "16:00",
    "end": "17:30",
    "anytime": false,
    "who": [],
-   "note": "劳特布龙嫩坐141路公交到 Trümmelbachfälle 站。山体内的冰川瀑布，五月融雪期水量大；穿防滑鞋。累了可挪到5/6上午。",
+   "note": "少女峰下山的终点站。镇上走路就能看到施陶河瀑布（从悬崖直落，免费）。时间和体力够的话，坐141路公交去特吕默尔巴赫瀑布（山体里的冰川瀑布，要门票，约1–2小时，穿防滑鞋）；累了就只看镇上的瀑布。",
    "place": {
-    "name": "Trümmelbachfälle",
-    "address": "Trümmelbach 236, 3824 Stechelberg, 瑞士",
-    "lat": 46.5726,
-    "lng": 7.9119
+    "name": "Lauterbrunnen",
+    "address": "Lauterbrunnen, 3822, 瑞士",
+    "lat": 46.5935,
+    "lng": 7.9091
    },
-   "updatedAt": 1797783218439
+   "updatedAt": 1797783597694
   },
   {
    "id": "mxw1plag589fp",
@@ -644,6 +626,11 @@
     "lng": 8.4855
    },
    "updatedAt": 1797783218448
+  },
+  {
+   "id": "mxw1plaejok4d",
+   "deleted": true,
+   "updatedAt": 1797783597695
   }
  ],
  "stays": [
@@ -866,8 +853,8 @@
    "conf": "",
    "who": [],
    "booked": false,
-   "note": "中途在伦格恩下车；每小时一班。时间待2027时刻表确认。",
-   "updatedAt": 1797783218442
+   "note": "黄金列车 = Luzern–Interlaken Express（黄金山口线中段），全程约1小时50分，每小时一班，大窗全景车厢，Interrail 可直接坐，不强制订座。看点（因特拉肯→卢塞恩方向）：沿布里恩茨湖北岸走，湖在右手边，坐右侧；之后爬上布吕尼山口，下山经过龙疆湖 Lungernsee、萨尔嫩湖 Sarnersee，到卢塞恩。 这一段：因特拉肯东站上车，伦格恩下车逛龙疆湖。时间待2027时刻表确认。",
+   "updatedAt": 1797783597696
   },
   {
    "id": "mxv7rpeb42go5",
@@ -906,8 +893,8 @@
    "conf": "",
    "who": [],
    "booked": false,
-   "note": "每小时一班，时间待2027时刻表确认。",
-   "updatedAt": 1797783218446
+   "note": "黄金列车后半段：伦格恩上车 → 萨尔嫩湖 → 卢塞恩，约45分钟，每小时一班。时间待2027时刻表确认。",
+   "updatedAt": 1797783597697
   }
  ],
  "saved": []
