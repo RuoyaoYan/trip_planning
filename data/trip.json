@@ -104,6 +104,27 @@
    "updatedAt": 1
   }
  ],
- "tickets": [],
+ "tickets": [
+  {
+   "id": "mxv56bp3vhjeg",
+   "kind": "train",
+   "from": "Frankfurt Hbf",
+   "to": "Heilbronn",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-04-24",
+   "dep": "09:20",
+   "arr": "13:00",
+   "arrOffset": 0,
+   "carrier": "DB",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797728766950
+  }
+ ],
  "saved": []
 }
