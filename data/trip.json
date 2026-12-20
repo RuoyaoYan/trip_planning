@@ -356,7 +356,7 @@
    "date": "2027-04-30",
    "type": "sight",
    "title": "万神殿 Pantheon",
-   "start": "17:30",
+   "start": "16:30",
    "end": "18:30",
    "anytime": false,
    "who": [],
@@ -367,7 +367,7 @@
     "lat": 41.898616,
     "lng": 12.4768334
    },
-   "updatedAt": 1797732148901
+   "updatedAt": 1797732158453
   }
  ],
  "stays": [
