@@ -572,6 +572,26 @@
    "booked": false,
    "note": "",
    "updatedAt": 1797732917772
+  },
+  {
+   "id": "mxv7rpeb42go5",
+   "kind": "train",
+   "from": "Luzern",
+   "to": "Frankfurt Hbf",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-05-07",
+   "dep": "10:54",
+   "arr": "15:09",
+   "arrOffset": 0,
+   "carrier": "",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797732965149
   }
  ],
  "saved": []
