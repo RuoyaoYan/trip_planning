@@ -30,7 +30,46 @@
   "ratesAt": "",
   "updatedAt": 1
  },
- "expenses": [],
+ "expenses": [
+  {
+   "id": "mxv7zqzsi7nxk",
+   "title": "Interrail 火车通票",
+   "date": "2026-12-13",
+   "cur": "EUR",
+   "total": 99800,
+   "payer": "p1",
+   "mode": "items",
+   "among": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "items": [
+    {
+     "name": "Jugendlicher",
+     "zh": "",
+     "cents": 21400,
+     "who": [
+      "p1",
+      "p2"
+     ]
+    },
+    {
+     "name": "Erwachsener",
+     "zh": "",
+     "cents": 28500,
+     "who": [
+      "p3",
+      "p4"
+     ]
+    }
+   ],
+   "rate": 7.75,
+   "createdAt": 1797733303912,
+   "updatedAt": 1797733576616
+  }
+ ],
  "plans": [
   {
    "id": "ts-fra",
