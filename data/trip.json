@@ -158,8 +158,8 @@
    "date": "2027-04-25",
    "type": "sight",
    "title": "埃菲尔铁塔 Tour Eiffel",
-   "start": "16:00",
-   "end": "16:10",
+   "start": "20:00",
+   "end": "21:00",
    "anytime": false,
    "who": [],
    "note": "",
@@ -169,7 +169,7 @@
     "lat": 48.8582599,
     "lng": 2.2945006
    },
-   "updatedAt": 1797729575911
+   "updatedAt": 1797729590736
   }
  ],
  "stays": [
