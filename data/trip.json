@@ -386,6 +386,24 @@
     "lng": 12.4768334
    },
    "updatedAt": 1797732234316
+  },
+  {
+   "id": "mxv7d8ne53s7u",
+   "date": "2027-05-02",
+   "type": "sight",
+   "title": "圣彼得大教堂",
+   "start": "09:30",
+   "end": "12:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Basilica di San Pietro",
+    "address": "聖伯多祿廣場, 梵蒂冈, 00120, 梵蒂冈",
+    "lat": 41.9021569,
+    "lng": 12.4537105
+   },
+   "updatedAt": 1797732523623
   }
  ],
  "stays": [
