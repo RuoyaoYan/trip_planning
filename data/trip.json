@@ -260,6 +260,24 @@
     "lng": 2.3259096
    },
    "updatedAt": 1797731308241
+  },
+  {
+   "id": "mxv6te5f4ci4b",
+   "date": "2027-04-27",
+   "type": "sight",
+   "title": "巴黎圣母院Cathédrale Notre-Dame de Paris",
+   "start": "16:00",
+   "end": "18:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Cathédrale Notre-Dame de Paris",
+    "address": "6, Parvis Notre-Dame - Place Jean-Paul II, 巴黎圣母院街区, 第四区;第四區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75004, 法国;法國",
+    "lat": 48.8529371,
+    "lng": 2.3500501
+   },
+   "updatedAt": 1797731353926
   }
  ],
  "stays": [
