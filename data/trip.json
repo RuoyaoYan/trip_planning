@@ -72,7 +72,7 @@
    "id": "mxv53dq9ic7hz",
    "date": "2027-04-23",
    "type": "sight",
-   "title": "Eiserner Steg",
+   "title": "铁桥 Eiserner Steg",
    "start": "17:30",
    "end": "19:30",
    "anytime": false,
@@ -84,7 +84,7 @@
     "lat": 50.1080839,
     "lng": 8.6821283
    },
-   "updatedAt": 1797728464373
+   "updatedAt": 1797728485676
   }
  ],
  "stays": [
