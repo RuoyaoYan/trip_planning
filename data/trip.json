@@ -375,7 +375,7 @@
    "type": "sight",
    "title": "万神殿 Pantheon",
    "start": "16:15",
-   "end": "17:30",
+   "end": "17:45",
    "anytime": false,
    "who": [],
    "note": "",
@@ -385,7 +385,7 @@
     "lat": 41.898616,
     "lng": 12.4768334
    },
-   "updatedAt": 1797732227808
+   "updatedAt": 1797732234316
   }
  ],
  "stays": [
