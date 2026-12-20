@@ -212,8 +212,8 @@
    "date": "2027-04-26",
    "type": "sight",
    "title": "协和广场 Place de la Concorde",
-   "start": "18:00",
-   "end": "18:30",
+   "start": "15:00",
+   "end": "15:30",
    "anytime": false,
    "who": [],
    "note": "",
@@ -223,7 +223,7 @@
     "lat": 48.8655715,
     "lng": 2.3212248
    },
-   "updatedAt": 1797729988289
+   "updatedAt": 1797729995826
   }
  ],
  "stays": [
