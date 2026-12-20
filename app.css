@@ -318,20 +318,11 @@ main{padding-top:0}
 .dayh{margin-top:18px}
 .steps{margin:8px 0 0;padding-left:20px;font-size:15px}.steps li{margin:4px 0}
 
-/* ===== app shell: the page never scrolls, only #scroll does (fixes iOS home-screen bar jumping) ===== */
-html{height:100%}
-body{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
-header{position:relative;top:auto;flex:none}
-#scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
-#tabs{position:relative;flex:none}
-main{padding-bottom:110px}
-#fab{bottom:calc(53px + env(safe-area-inset-bottom))}
-body.maptab #scroll{overflow:hidden}
-body.maptab main{height:100%;padding:0;max-width:none}
-body.maptab #v-map{margin:0;height:100%}
-body.maptab #mapWrap{height:100%;min-height:0}
 
-/* extend the shell over the strip iOS leaves out in standalone mode */
-html.standalone{background:var(--card)}
-body{bottom:calc(-1 * var(--gap,0px))}
 .diag{font-size:11px;opacity:.7;margin:18px 4px 0}
+
+/* iOS home-screen apps shrink the viewport by the status-bar height whenever the page can't scroll,
+   which lifts the bottom bar and leaves a grey strip. Keep every page a little taller than the screen. */
+html{min-height:calc(100% + env(safe-area-inset-top))}
+body{min-height:calc(100vh + env(safe-area-inset-top))}
+#scroll{display:contents}

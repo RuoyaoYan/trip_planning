@@ -376,7 +376,7 @@ function vaultHTML() {
 }
 function diag() {
   const el = $('diag'); if (!el) return; const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'; document.body.appendChild(p); const cs = getComputedStyle(p);
-  const vv = window.visualViewport; el.textContent = `屏幕诊断：窗口 ${innerWidth}×${innerHeight}｜屏幕 ${screen.width}×${screen.height}｜可视 ${vv ? Math.round(vv.height) : '-'}｜补齐 ${getComputedStyle(document.documentElement).getPropertyValue('--gap').trim() || '0'}｜安全区 上${cs.paddingTop} 下${cs.paddingBottom}｜${document.documentElement.classList.contains('standalone') ? '主屏幕模式' : '浏览器模式'}｜底栏底边 ${Math.round($('tabs').getBoundingClientRect().bottom)}`; p.remove();
+  const vv = window.visualViewport; el.textContent = `屏幕诊断：窗口 ${innerWidth}×${innerHeight}｜屏幕 ${screen.width}×${screen.height}｜可视 ${vv ? Math.round(vv.height) : '-'}｜页面高 ${document.scrollingElement.scrollHeight}｜安全区 上${cs.paddingTop} 下${cs.paddingBottom}｜${(navigator.standalone || matchMedia('(display-mode: standalone)').matches) ? '主屏幕模式' : '浏览器模式'}｜底栏底边 ${Math.round($('tabs').getBoundingClientRect().bottom)}`; p.remove();
 }
 function renderSet() {
   const c = cfg(), site = `https://${GH.owner.toLowerCase()}.github.io/${GH.repo}/`;
@@ -433,7 +433,7 @@ function render() {
   document.body.classList.toggle('maptab', ui.tab === 'map');
   if (ui.tab === 'map') { initMap(); if (['day', 'all', 'saved'].includes(mapCat)) drawMap(false) }
 }
-function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderSet(); render(); $('scroll').scrollTop = 0; if (t === 'map' && map) { setTimeout(() => { map.resize(); drawMap(true) }, 50) } }
+function setTab(t) { ui.tab = t; LS.set('trip.tab', t); if (t === 'set') renderSet(); render(); scrollTo(0, 0); if (t === 'map' && map) { setTimeout(() => { map.resize(); drawMap(true) }, 50) } }
 
 /* ---------- events: tabs + plan ---------- */
 let prevTab = 'plan';
@@ -444,7 +444,7 @@ $('planMode').addEventListener('click', e => { const b = e.target.closest('[data
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
   if (d.day) { ui.day = d.day; renderPlan() }
-  else if (d.goday) { ui.day = d.goday; ui.pm = 'day'; renderPlan(); $('scroll').scrollTop = 0 }
+  else if (d.goday) { ui.day = d.goday; ui.pm = 'day'; renderPlan(); scrollTo(0, 0) }
   else if (d.editPlan) openPlan(live('plans').find(x => x.id === d.editPlan))
   else if (d.editStay) openStay(live('stays').find(x => x.id === d.editStay))
   else if (d.newStay) openStay(null, { from: d.newStay })
