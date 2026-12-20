@@ -332,6 +332,24 @@
     "lng": 12.4175384
    },
    "updatedAt": 1797731779078
+  },
+  {
+   "id": "mxv7acy7tzhaj",
+   "date": "2027-04-30",
+   "type": "sight",
+   "title": "许愿池 Fontana di Trevi",
+   "start": "15:00",
+   "end": "16:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Fontana di Trevi",
+    "address": "Piazza di Trevi, Trevi, Municipio Roma I, 罗马, Roma Capitale, 拉齐奥大区, 00187, 意大利;義大利",
+    "lat": 41.9009778,
+    "lng": 12.4832848
+   },
+   "updatedAt": 1797732138745
   }
  ],
  "stays": [
