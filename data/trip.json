@@ -278,6 +278,24 @@
     "lng": 2.3500501
    },
    "updatedAt": 1797731353926
+  },
+  {
+   "id": "mxv71b68a2aa1",
+   "date": "2027-04-28",
+   "type": "sight",
+   "title": "圣马可广场 Piazzetta San Marco",
+   "start": "15:00",
+   "end": "16:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Piazzetta San Marco",
+    "address": "San Marco, Venezia-Murano-Burano, Lido, 威尼斯, Venezia, Veneto, 30124, 意大利;義大利",
+    "lat": 45.4337502,
+    "lng": 12.3396001
+   },
+   "updatedAt": 1797731717476
   }
  ],
  "stays": [
