@@ -121,6 +121,24 @@
     "lng": 9.2204017
    },
    "updatedAt": 1797728902623
+  },
+  {
+   "id": "mxv5dn8ujerlt",
+   "date": "2027-04-24",
+   "type": "food",
+   "title": "Takimi's Kitchen Journey",
+   "start": "17:30",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Takimi's Kitchen Journey",
+    "address": "38, Untere Neckarstraße, Kernstadt, Heilbronn, 巴登-符腾堡, 74072, 德国;德國",
+    "lat": 49.1442998,
+    "lng": 9.2173826
+   },
+   "updatedAt": 1797728958276
   }
  ],
  "stays": [
