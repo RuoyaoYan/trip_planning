@@ -55,8 +55,8 @@
    "date": "2027-04-23",
    "type": "sight",
    "title": "罗马广场 Römerberg",
-   "start": "15:00",
-   "end": "16:00",
+   "start": "15:30",
+   "end": "17:30",
    "anytime": false,
    "who": [],
    "note": "",
@@ -66,7 +66,7 @@
     "lat": 50.1102096,
     "lng": 8.6821665
    },
-   "updatedAt": 1797728261418
+   "updatedAt": 1797728275865
   }
  ],
  "stays": [
