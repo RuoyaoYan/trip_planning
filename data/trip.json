@@ -109,7 +109,7 @@
    "date": "2027-04-24",
    "type": "sight",
    "title": "TUM Campus Heilbronn Etzelstraße",
-   "start": "13:30",
+   "start": "14:00",
    "end": "16:30",
    "anytime": false,
    "who": [],
@@ -120,7 +120,7 @@
     "lat": 49.1541377,
     "lng": 9.2167207
    },
-   "updatedAt": 1797728886932
+   "updatedAt": 1797728896993
   }
  ],
  "stays": [
