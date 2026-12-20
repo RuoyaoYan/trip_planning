@@ -67,6 +67,24 @@
     "lng": 8.6821665
    },
    "updatedAt": 1797728275865
+  },
+  {
+   "id": "mxv53dq9ic7hz",
+   "date": "2027-04-23",
+   "type": "sight",
+   "title": "Eiserner Steg",
+   "start": "17:30",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Eiserner Steg",
+    "address": "Sachsenhausen Nord, Sachsenhausen, Süd, 美茵河畔法蘭克福, 黑森州, 60594, 德国;德國",
+    "lat": 50.1080839,
+    "lng": 8.6821283
+   },
+   "updatedAt": 1797728455244
   }
  ],
  "stays": [
