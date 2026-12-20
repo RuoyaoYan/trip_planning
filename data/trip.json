@@ -176,7 +176,7 @@
    "date": "2027-04-25",
    "type": "sight",
    "title": "凯旋门 Arc de Triomphe",
-   "start": "15:30",
+   "start": "16:00",
    "end": "18:30",
    "anytime": false,
    "who": [],
@@ -187,7 +187,7 @@
     "lat": 48.8737791,
     "lng": 2.2950372
    },
-   "updatedAt": 1797729661307
+   "updatedAt": 1797729666700
   }
  ],
  "stays": [
