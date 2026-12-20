@@ -337,6 +337,26 @@
    "booked": false,
    "note": "",
    "updatedAt": 1797729325544
+  },
+  {
+   "id": "mxv6vr02nxlkg",
+   "kind": "flight",
+   "from": "ORY Paris Orly",
+   "to": "VCE Venice Marco Polo",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-04-28",
+   "dep": "09:30",
+   "arr": "11:15",
+   "arrOffset": 0,
+   "carrier": "",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797731630903
   }
  ],
  "saved": []
