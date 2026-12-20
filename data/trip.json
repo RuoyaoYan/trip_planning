@@ -141,19 +141,6 @@
    "updatedAt": 1797728992879
   },
   {
-   "id": "mxv5p0b0yycja",
-   "date": "2027-04-25",
-   "type": "sight",
-   "title": "Check in for hotels",
-   "start": "12:30",
-   "end": "15:30",
-   "anytime": false,
-   "who": [],
-   "note": "",
-   "place": null,
-   "updatedAt": 1797729487047
-  },
-  {
    "id": "mxv5s6vqzqb2x",
    "date": "2027-04-25",
    "type": "sight",
@@ -206,6 +193,19 @@
     "lng": 2.3380277
    },
    "updatedAt": 1797729737931
+  },
+  {
+   "id": "mxv5p0b0yycja",
+   "date": "2027-04-25",
+   "type": "other",
+   "title": "Check in for hotels",
+   "start": "12:30",
+   "end": "15:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": null,
+   "updatedAt": 1797729754789
   }
  ],
  "stays": [
