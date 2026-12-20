@@ -139,6 +139,19 @@
     "lng": 9.2167207
    },
    "updatedAt": 1797728992879
+  },
+  {
+   "id": "mxv5p0b0yycja",
+   "date": "2027-04-25",
+   "type": "sight",
+   "title": "Check in for hotels",
+   "start": "12:30",
+   "end": "15:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": null,
+   "updatedAt": 1797729487047
   }
  ],
  "stays": [
