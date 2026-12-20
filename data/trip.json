@@ -314,6 +314,24 @@
     "lng": 12.3408609
    },
    "updatedAt": 1797731747917
+  },
+  {
+   "id": "mxv72kpxmfbtt",
+   "date": "2027-04-29",
+   "type": "sight",
+   "title": "布拉诺彩色岛",
+   "start": "09:00",
+   "end": "15:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Burano",
+    "address": "Venezia-Murano-Burano, 布拉诺彩色岛, 威尼斯, Venezia, Veneto, 30142, 意大利;義大利",
+    "lat": 45.4853558,
+    "lng": 12.4175384
+   },
+   "updatedAt": 1797731779078
   }
  ],
  "stays": [
