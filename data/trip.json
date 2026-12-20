@@ -453,6 +453,24 @@
     "lng": 7.9625907
    },
    "updatedAt": 1797732860298
+  },
+  {
+   "id": "mxv7tcd1nuzt5",
+   "date": "2027-05-01",
+   "type": "sight",
+   "title": "斗兽场Colosseo",
+   "start": "11:00",
+   "end": "13:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Colosseo",
+    "address": "Piazza del Colosseo, Celio, Municipio Roma I, 罗马, Roma Capitale, 拉齐奥大区, 00184, 意大利;義大利",
+    "lat": 41.8902572,
+    "lng": 12.4923841
+   },
+   "updatedAt": 1797733075514
   }
  ],
  "stays": [
