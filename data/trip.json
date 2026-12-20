@@ -85,6 +85,24 @@
     "lng": 8.6821283
    },
    "updatedAt": 1797728485676
+  },
+  {
+   "id": "mxv5bcsg97a6w",
+   "date": "2027-04-24",
+   "type": "sight",
+   "title": "我家",
+   "start": "14:00",
+   "end": "15:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Sülmerstraße",
+    "address": "Kernstadt, Heilbronn, 巴登-符腾堡, 74072, 德国;德國",
+    "lat": 49.1423793,
+    "lng": 9.2204017
+   },
+   "updatedAt": 1797728833394
   }
  ],
  "stays": [
