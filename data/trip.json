@@ -206,6 +206,24 @@
     "lng": 9.2204017
    },
    "updatedAt": 1797729762170
+  },
+  {
+   "id": "mxv609hrr8piw",
+   "date": "2027-04-26",
+   "type": "sight",
+   "title": "协和广场 Place de la Concorde",
+   "start": "18:00",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Place de la Concorde",
+    "address": "香榭丽舍街区, 第八区;第八區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75008, 法国;法國",
+    "lat": 48.8655715,
+    "lng": 2.3212248
+   },
+   "updatedAt": 1797729988289
   }
  ],
  "stays": [
