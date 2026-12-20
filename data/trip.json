@@ -435,6 +435,24 @@
    "note": "",
    "place": null,
    "updatedAt": 1797732582480
+  },
+  {
+   "id": "mxv7pqohdkvtc",
+   "date": "2027-05-05",
+   "type": "sight",
+   "title": "少女峰 Jungfrau",
+   "start": "09:30",
+   "end": "17:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Jungfrau",
+    "address": "Fieschertal, Goms, Oberwallis, Valais/Wallis, 3801, 瑞士",
+    "lat": 46.5367739,
+    "lng": 7.9625907
+   },
+   "updatedAt": 1797732856573
   }
  ],
  "stays": [
