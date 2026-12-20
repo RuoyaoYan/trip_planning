@@ -188,6 +188,24 @@
     "lng": 2.2945006
    },
    "updatedAt": 1797729671270
+  },
+  {
+   "id": "mxv5uf04654j5",
+   "date": "2027-04-26",
+   "type": "sight",
+   "title": "卢浮宫博物馆 Musée du Louvre",
+   "start": "09:00",
+   "end": "16:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Musée du Louvre",
+    "address": "圣奥诺雷路, 皇宫花园街区, 第一区;第一區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75001, 法国;法國",
+    "lat": 48.8611473,
+    "lng": 2.3380277
+   },
+   "updatedAt": 1797729737931
   }
  ],
  "stays": [
