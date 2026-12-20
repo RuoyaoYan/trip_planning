@@ -74,7 +74,7 @@
    "type": "sight",
    "title": "Eiserner Steg",
    "start": "17:30",
-   "end": "18:30",
+   "end": "19:30",
    "anytime": false,
    "who": [],
    "note": "",
@@ -84,7 +84,7 @@
     "lat": 50.1080839,
     "lng": 8.6821283
    },
-   "updatedAt": 1797728455244
+   "updatedAt": 1797728464373
   }
  ],
  "stays": [
