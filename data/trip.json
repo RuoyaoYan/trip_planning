@@ -242,6 +242,24 @@
     "lng": 2.2945006
    },
    "updatedAt": 1797731277883
+  },
+  {
+   "id": "mxv6sh1132rio",
+   "date": "2027-04-27",
+   "type": "sight",
+   "title": "奥赛博物馆 Musée d'Orsay",
+   "start": "10:00",
+   "end": "12:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Musée d'Orsay",
+    "address": "62, Rue de Lille, 圣托马斯·达奎因街区, 第七区;第七區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75343, 法国;法國",
+    "lat": 48.8605888,
+    "lng": 2.3259096
+   },
+   "updatedAt": 1797731308241
   }
  ],
  "stays": [
