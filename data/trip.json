@@ -87,24 +87,6 @@
    "updatedAt": 1797728485676
   },
   {
-   "id": "mxv5bcsg97a6w",
-   "date": "2027-04-24",
-   "type": "sight",
-   "title": "我家",
-   "start": "13:00",
-   "end": "14:00",
-   "anytime": false,
-   "who": [],
-   "note": "",
-   "place": {
-    "name": "Sülmerstraße",
-    "address": "Kernstadt, Heilbronn, 巴登-符腾堡, 74072, 德国;德國",
-    "lat": 49.1423793,
-    "lng": 9.2204017
-   },
-   "updatedAt": 1797728902623
-  },
-  {
    "id": "mxv5dn8ujerlt",
    "date": "2027-04-24",
    "type": "food",
@@ -206,6 +188,24 @@
    "note": "",
    "place": null,
    "updatedAt": 1797729754789
+  },
+  {
+   "id": "mxv5bcsg97a6w",
+   "date": "2027-04-24",
+   "type": "other",
+   "title": "我家",
+   "start": "13:00",
+   "end": "14:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Sülmerstraße",
+    "address": "Kernstadt, Heilbronn, 巴登-符腾堡, 74072, 德国;德國",
+    "lat": 49.1423793,
+    "lng": 9.2204017
+   },
+   "updatedAt": 1797729762170
   }
  ],
  "stays": [
