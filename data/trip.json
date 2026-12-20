@@ -224,6 +224,24 @@
     "lng": 2.3212248
    },
    "updatedAt": 1797730003458
+  },
+  {
+   "id": "mxv6rowiht9xv",
+   "date": "2027-04-26",
+   "type": "sight",
+   "title": "埃菲尔铁塔游船",
+   "start": "19:00",
+   "end": "21:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Tour Eiffel",
+    "address": "5, Avenue Anatole France, 格罗斯卡尤街区, 第七区;第七區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75007, 法国;法國",
+    "lat": 48.8582599,
+    "lng": 2.2945006
+   },
+   "updatedAt": 1797731277883
   }
  ],
  "stays": [
