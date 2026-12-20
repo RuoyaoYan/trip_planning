@@ -296,6 +296,24 @@
     "lng": 12.3396001
    },
    "updatedAt": 1797731717476
+  },
+  {
+   "id": "mxv71rkkbk3gb",
+   "date": "2027-04-28",
+   "type": "sight",
+   "title": "叹息桥 Ponte dei Sospiri",
+   "start": "17:00",
+   "end": "18:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Ponte dei Sospiri",
+    "address": "Calle Santa Scolastica, Castello, Venezia-Murano-Burano, Lido, 威尼斯, Venezia, Veneto, 30142, 意大利;義大利",
+    "lat": 45.4340597,
+    "lng": 12.3408609
+   },
+   "updatedAt": 1797731733919
   }
  ],
  "stays": [
