@@ -552,6 +552,26 @@
    "booked": false,
    "note": "",
    "updatedAt": 1797732799672
+  },
+  {
+   "id": "mxv7qjpnb9ob5",
+   "kind": "train",
+   "from": "Interlaken Ost",
+   "to": "Luzern",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-05-06",
+   "dep": "12:04",
+   "arr": "13:55",
+   "arrOffset": 0,
+   "carrier": "黄金列车",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797732917772
   }
  ],
  "saved": []
