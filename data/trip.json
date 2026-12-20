@@ -178,6 +178,26 @@
    "booked": false,
    "note": "",
    "updatedAt": 1797728766950
+  },
+  {
+   "id": "mxv5lkpk42tcp",
+   "kind": "train",
+   "from": "Heilbronn Hbf",
+   "to": "Paris Est",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-04-25",
+   "dep": "07:30",
+   "arr": "12:06",
+   "arrOffset": 0,
+   "carrier": "",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "",
+   "updatedAt": 1797729325544
   }
  ],
  "saved": []
