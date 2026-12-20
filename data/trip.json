@@ -477,7 +477,7 @@
    "date": "2027-05-01",
    "type": "sight",
    "title": "古罗马广场 Forum Romanum",
-   "start": "12:30",
+   "start": "13:30",
    "end": "15:30",
    "anytime": false,
    "who": [],
@@ -488,7 +488,7 @@
     "lat": 41.8916414,
     "lng": 12.4867296
    },
-   "updatedAt": 1797733112114
+   "updatedAt": 1797733119271
   }
  ],
  "stays": [
