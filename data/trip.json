@@ -152,6 +152,24 @@
    "note": "",
    "place": null,
    "updatedAt": 1797729487047
+  },
+  {
+   "id": "mxv5q1jxqt9g3",
+   "date": "2027-04-25",
+   "type": "sight",
+   "title": "埃菲尔铁塔 Tour Eiffel",
+   "start": "16:00",
+   "end": "16:10",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Tour Eiffel",
+    "address": "5, Avenue Anatole France, 格罗斯卡尤街区, 第七区;第七區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75007, 法国;法國",
+    "lat": 48.8582599,
+    "lng": 2.2945006
+   },
+   "updatedAt": 1797729575911
   }
  ],
  "stays": [
