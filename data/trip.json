@@ -489,6 +489,24 @@
     "lng": 12.4923841
    },
    "updatedAt": 1797733127693
+  },
+  {
+   "id": "mxv7w1uc5ojm4",
+   "date": "2027-05-01",
+   "type": "sight",
+   "title": "真理之口 Bocca della Verità",
+   "start": "16:30",
+   "end": "17:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Bocca della Verità",
+    "address": "Piazza della Bocca della Verità, Ripa, Municipio Roma I, 罗马, Roma Capitale, 拉齐奥大区, 00153, 意大利;義大利",
+    "lat": 41.8882567,
+    "lng": 12.4815441
+   },
+   "updatedAt": 1797733219045
   }
  ],
  "stays": [
