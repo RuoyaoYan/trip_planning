@@ -368,6 +368,24 @@
     "lng": 12.4768334
    },
    "updatedAt": 1797732168376
+  },
+  {
+   "id": "mxv7bfle4r8m5",
+   "date": "2027-04-30",
+   "type": "sight",
+   "title": "西班牙广场 Piazza di Spagna",
+   "start": "18:00",
+   "end": "19:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Piazza di Spagna",
+    "address": "Campo Marzio, Municipio Roma I, 罗马, Roma Capitale, 拉齐奥大区, 00187, 意大利;義大利",
+    "lat": 41.9057518,
+    "lng": 12.4821249
+   },
+   "updatedAt": 1797732221410
   }
  ],
  "stays": [
