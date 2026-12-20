@@ -170,6 +170,24 @@
     "lng": 2.2945006
    },
    "updatedAt": 1797729590736
+  },
+  {
+   "id": "mxv5s6vqzqb2x",
+   "date": "2027-04-25",
+   "type": "sight",
+   "title": "凯旋门 Arc de Triomphe",
+   "start": "17:30",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Arc de Triomphe",
+    "address": "追思之路, 泰尔讷街区, 第十七区;第十七區, 巴黎, 法兰西岛大区;法蘭西島大區, 法國本土;法国本土, 75017, 法国;法國",
+    "lat": 48.8737791,
+    "lng": 2.2950372
+   },
+   "updatedAt": 1797729648892
   }
  ],
  "stays": [
