@@ -507,6 +507,19 @@
     "lng": 12.4815441
    },
    "updatedAt": 1797733219045
+  },
+  {
+   "id": "mxv7y0psbvi1t",
+   "date": "2027-05-01",
+   "type": "sight",
+   "title": "那个一眼看三国的钥匙眼",
+   "start": "18:00",
+   "end": "19:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": null,
+   "updatedAt": 1797733235533
   }
  ],
  "stays": [
