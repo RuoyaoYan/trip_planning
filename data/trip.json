@@ -302,8 +302,8 @@
    "date": "2027-04-28",
    "type": "sight",
    "title": "叹息桥 Ponte dei Sospiri",
-   "start": "17:00",
-   "end": "18:00",
+   "start": "16:30",
+   "end": "17:00",
    "anytime": false,
    "who": [],
    "note": "",
@@ -313,7 +313,7 @@
     "lat": 45.4340597,
     "lng": 12.3408609
    },
-   "updatedAt": 1797731733919
+   "updatedAt": 1797731747917
   }
  ],
  "stays": [
