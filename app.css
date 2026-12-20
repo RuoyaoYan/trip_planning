@@ -330,3 +330,8 @@ body.maptab #scroll{overflow:hidden}
 body.maptab main{height:100%;padding:0;max-width:none}
 body.maptab #v-map{margin:0;height:100%}
 body.maptab #mapWrap{height:100%;min-height:0}
+
+/* extend the shell over the strip iOS leaves out in standalone mode */
+html.standalone{background:var(--card)}
+body{bottom:calc(-1 * var(--gap,0px))}
+.diag{font-size:11px;opacity:.7;margin:18px 4px 0}

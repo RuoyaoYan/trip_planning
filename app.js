@@ -374,6 +374,10 @@ function vaultHTML() {
   return `<div class="note" style="margin-top:0">密钥用你的通行密码加密（AES-256）后存在仓库的 data/vault.json 里。仓库是公开的，但没有密码只能看到乱码。换手机时输入一次通行密码，GitHub 令牌和 Gemini 密钥都会自动恢复。忘了密码也没关系，重新生成密钥再设一次就行。</div>
   <div class="note"><b>${info}</b></div>${unlock}${seal}<div class="note" id="vMsg"></div>`;
 }
+function diag() {
+  const el = $('diag'); if (!el) return; const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'; document.body.appendChild(p); const cs = getComputedStyle(p);
+  const vv = window.visualViewport; el.textContent = `屏幕诊断：窗口 ${innerWidth}×${innerHeight}｜屏幕 ${screen.width}×${screen.height}｜可视 ${vv ? Math.round(vv.height) : '-'}｜补齐 ${getComputedStyle(document.documentElement).getPropertyValue('--gap').trim() || '0'}｜安全区 上${cs.paddingTop} 下${cs.paddingBottom}｜${document.documentElement.classList.contains('standalone') ? '主屏幕模式' : '浏览器模式'}｜底栏底边 ${Math.round($('tabs').getBoundingClientRect().bottom)}`; p.remove();
+}
 function renderSet() {
   const c = cfg(), site = `https://${GH.owner.toLowerCase()}.github.io/${GH.repo}/`;
   $('setv').innerHTML = `<div class="sethead"><button class="btn sm" id="setBack">‹ 返回</button><b>设置</b></div><div class="card"><label class="f"><span>旅行名称</span><input class="in" id="sTrip" value="${esc(c.trip)}"></label>
@@ -398,7 +402,8 @@ function renderSet() {
   <div class="note">免费额度下，Google 可能用这些请求改进产品，小票内容会发给 Google。不想用 Gemini 也可以填 Claude API 密钥（按用量付费，Claude Pro 订阅不包含）；两个都填时用 Gemini。</div>
   <details><summary>改用 Claude API 密钥</summary><label class="f"><span>Claude API 密钥</span><input class="in" id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LS.raw('trip.claudeKey') ? '已填写 · 留空则不改' : 'sk-ant-…'}"></label>
   <div class="btns"><button class="btn sm" id="saveKey">保存</button>${LS.raw('trip.claudeKey') ? '<button class="btn sm dang" id="clrKey">从本机移除</button>' : ''}</div></details></div>
-  <h2>备份</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn sm" id="dlJson">下载备份 (JSON)</button><button class="btn sm" id="dlCsv">下载账目表格 (CSV)</button><button class="btn sm" id="imp">从备份恢复</button></div><div class="note" id="bkMsg"></div></div>`;
+  <h2>备份</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn sm" id="dlJson">下载备份 (JSON)</button><button class="btn sm" id="dlCsv">下载账目表格 (CSV)</button><button class="btn sm" id="imp">从备份恢复</button></div><div class="note" id="bkMsg"></div></div><div class="note diag" id="diag"></div>`;
+  setTimeout(diag, 0);
 }
 function readSet(c) {
   c.trip = $('sTrip').value.trim() || c.trip;
