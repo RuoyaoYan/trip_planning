@@ -350,6 +350,24 @@
     "lng": 12.4832848
    },
    "updatedAt": 1797732138745
+  },
+  {
+   "id": "mxv7ava6lgahp",
+   "date": "2027-04-30",
+   "type": "sight",
+   "title": "万神殿 Pantheon",
+   "start": "17:30",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Pantheon",
+    "address": "Piazza della Rotonda, Colonna, Municipio Roma I, 罗马, Roma Capitale, 拉齐奥大区, 00186, 意大利;義大利",
+    "lat": 41.898616,
+    "lng": 12.4768334
+   },
+   "updatedAt": 1797732148901
   }
  ],
  "stays": [
