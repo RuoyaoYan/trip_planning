@@ -479,19 +479,19 @@
    "id": "mxv7pqohdkvtc",
    "date": "2027-05-05",
    "type": "sight",
-   "title": "少女峰 Jungfrau",
-   "start": "09:30",
-   "end": "17:30",
+   "title": "少女峰环线 Jungfraujoch",
+   "start": "08:30",
+   "end": "14:00",
    "anytime": false,
    "who": [],
-   "note": "",
+   "note": "上山：Interlaken Ost → Grindelwald Terminal → 艾格快线 Eiger Express → 少女峰站。下山：小沙伊德格 → 温根 → 劳特布龙嫩（齿轮火车）。海拔3454米，爸妈慢慢走；前一晚看天气预报，阴天就和5/6对调。Interrail 超出格林德瓦/温根部分打75折。",
    "place": {
-    "name": "Jungfrau",
-    "address": "Fieschertal, Goms, Oberwallis, Valais/Wallis, 3801, 瑞士",
-    "lat": 46.5367739,
-    "lng": 7.9625907
+    "name": "Jungfraujoch – Top of Europe",
+    "address": "Jungfraujoch, 3801 Fieschertal, 瑞士",
+    "lat": 46.5475,
+    "lng": 7.9853
    },
-   "updatedAt": 1797732860298
+   "updatedAt": 1797783218435
   },
   {
    "id": "mxv7v92z1shxp",
@@ -559,6 +559,91 @@
    "note": "",
    "place": null,
    "updatedAt": 1797733235533
+  },
+  {
+   "id": "mxw1placa8xig",
+   "date": "2027-05-05",
+   "type": "sight",
+   "title": "瀑布小镇 · 施陶河瀑布 Staubbachfall",
+   "start": "14:30",
+   "end": "15:30",
+   "anytime": false,
+   "who": [],
+   "note": "下山到劳特布龙嫩后步行可达。",
+   "place": {
+    "name": "Staubbachfall",
+    "address": "Lauterbrunnen, 3822, 瑞士",
+    "lat": 46.5975,
+    "lng": 7.9069
+   },
+   "updatedAt": 1797783218437
+  },
+  {
+   "id": "mxw1plaejok4d",
+   "date": "2027-05-05",
+   "type": "sight",
+   "title": "特吕默尔巴赫瀑布 Trümmelbachfälle",
+   "start": "16:00",
+   "end": "17:30",
+   "anytime": false,
+   "who": [],
+   "note": "劳特布龙嫩坐141路公交到 Trümmelbachfälle 站。山体内的冰川瀑布，五月融雪期水量大；穿防滑鞋。累了可挪到5/6上午。",
+   "place": {
+    "name": "Trümmelbachfälle",
+    "address": "Trümmelbach 236, 3824 Stechelberg, 瑞士",
+    "lat": 46.5726,
+    "lng": 7.9119
+   },
+   "updatedAt": 1797783218439
+  },
+  {
+   "id": "mxw1plag589fp",
+   "date": "2027-05-05",
+   "type": "move",
+   "title": "回因特拉肯",
+   "start": "17:45",
+   "end": "18:30",
+   "anytime": false,
+   "who": [],
+   "note": "劳特布龙嫩 → Interlaken Ost 火车约20分钟。",
+   "place": null,
+   "updatedAt": 1797783218441
+  },
+  {
+   "id": "mxw1plajjs2p8",
+   "date": "2027-05-06",
+   "type": "sight",
+   "title": "龙疆湖 Lungernsee 散步＋午饭",
+   "start": "11:15",
+   "end": "13:45",
+   "anytime": false,
+   "who": [],
+   "note": "湖边步道拍照、午饭后坐下一班车去卢塞恩。",
+   "place": {
+    "name": "Lungernsee",
+    "address": "Lungern, 6078, 瑞士",
+    "lat": 46.786,
+    "lng": 8.16
+   },
+   "updatedAt": 1797783218444
+  },
+  {
+   "id": "mxw1plantikxi",
+   "date": "2027-05-07",
+   "type": "sight",
+   "title": "瑞吉山环线 Rigi",
+   "start": "09:12",
+   "end": "14:45",
+   "anytime": false,
+   "who": [],
+   "note": "卢塞恩码头1号 坐船 → 维茨瑙 → 齿轮火车上 Rigi Kulm → 下到 Rigi Kaltbad → 缆车到韦吉斯 → 坐船回卢塞恩。至少5.5小时。Interrail：维茨瑙–山顶往返半价(42 CHF)。赶时间可原路下山。",
+   "place": {
+    "name": "Rigi Kulm",
+    "address": "Rigi Kulm, 6410 Arth, 瑞士",
+    "lat": 47.0565,
+    "lng": 8.4855
+   },
+   "updatedAt": 1797783218448
   }
  ],
  "stays": [
@@ -663,32 +748,32 @@
    "id": "mxv7qjpnb9ob5",
    "kind": "train",
    "from": "Interlaken Ost",
-   "to": "Luzern",
+   "to": "Lungern",
    "fromTerm": "",
    "toTerm": "",
    "date": "2027-05-06",
-   "dep": "12:04",
-   "arr": "13:55",
+   "dep": "10:04",
+   "arr": "11:03",
    "arrOffset": 0,
-   "carrier": "黄金列车",
+   "carrier": "黄金列车 Luzern–Interlaken Express",
    "number": "",
    "seat": "",
    "conf": "",
    "who": [],
    "booked": false,
-   "note": "",
-   "updatedAt": 1797732917772
+   "note": "中途在伦格恩下车；每小时一班。时间待2027时刻表确认。",
+   "updatedAt": 1797783218442
   },
   {
    "id": "mxv7rpeb42go5",
    "kind": "train",
    "from": "Luzern",
-   "to": "Frankfurt Hbf",
+   "to": "Heilbronn Hbf",
    "fromTerm": "",
    "toTerm": "",
    "date": "2027-05-07",
-   "dep": "10:54",
-   "arr": "15:09",
+   "dep": "15:05",
+   "arr": "19:40",
    "arrOffset": 0,
    "carrier": "",
    "number": "",
@@ -696,8 +781,28 @@
    "conf": "",
    "who": [],
    "booked": false,
-   "note": "",
-   "updatedAt": 1797732965149
+   "note": "约4.5小时，换乘2次（经巴塞尔/卡尔斯鲁厄）。时间待2027时刻表确认；德国段ICE不强制订座。",
+   "updatedAt": 1797783218449
+  },
+  {
+   "id": "mxw1plal2kf80",
+   "kind": "train",
+   "from": "Lungern",
+   "to": "Luzern",
+   "fromTerm": "",
+   "toTerm": "",
+   "date": "2027-05-06",
+   "dep": "14:04",
+   "arr": "14:48",
+   "arrOffset": 0,
+   "carrier": "黄金列车 Luzern–Interlaken Express",
+   "number": "",
+   "seat": "",
+   "conf": "",
+   "who": [],
+   "booked": false,
+   "note": "每小时一班，时间待2027时刻表确认。",
+   "updatedAt": 1797783218446
   }
  ],
  "saved": []
