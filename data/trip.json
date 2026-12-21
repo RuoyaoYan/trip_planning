@@ -445,24 +445,6 @@
    "updatedAt": 1797732523623
   },
   {
-   "id": "mxv7jbafl4mos",
-   "date": "2027-05-03",
-   "type": "sight",
-   "title": "梵蒂冈 Civitas Vaticana - Città del Vaticano",
-   "start": "10:00",
-   "end": "17:00",
-   "anytime": false,
-   "who": [],
-   "note": "",
-   "place": {
-    "name": "Civitas Vaticana - Città del Vaticano",
-    "address": "00120, 梵蒂冈",
-    "lat": 41.9034912,
-    "lng": 12.4528349
-   },
-   "updatedAt": 1797732555475
-  },
-  {
    "id": "mxv7ju8xh4udm",
    "date": "2027-05-02",
    "type": "sight",
@@ -579,6 +561,11 @@
    "updatedAt": 1797875173373
   },
   {
+   "id": "mxw1plag589fp",
+   "deleted": true,
+   "updatedAt": 1797875173374
+  },
+  {
    "id": "mxw1plajjs2p8",
    "date": "2027-05-06",
    "type": "sight",
@@ -620,9 +607,22 @@
    "updatedAt": 1797783597695
   },
   {
-   "id": "mxw1plag589fp",
-   "deleted": true,
-   "updatedAt": 1797875173374
+   "id": "mxv7jbafl4mos",
+   "date": "2027-05-03",
+   "type": "sight",
+   "title": "梵蒂冈 - Città del Vaticano",
+   "start": "10:00",
+   "end": "17:00",
+   "anytime": false,
+   "who": [],
+   "note": "",
+   "place": {
+    "name": "Civitas Vaticana - Città del Vaticano",
+    "address": "00120, 梵蒂冈",
+    "lat": 41.9034912,
+    "lng": 12.4528349
+   },
+   "updatedAt": 1797879814328
   }
  ],
  "stays": [
