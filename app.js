@@ -57,7 +57,9 @@ const IP = {
   sight: '<path d="M4 20h16M5.5 20V10M18.5 20V10M9 20v-7M15 20v-7M3.5 10 12 4.5 20.5 10Z"/>',
   food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16.5 21V3c-2 1.5-3 4-3 7h3"/>',
   cafe: '<path d="M4.5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9Z"/><path d="M16.5 11h1.5a2 2 0 0 1 0 4h-1.5M8 3.5v2.5M11.5 3.5v2.5"/>',
-  dot: '<circle cx="12" cy="12" r="3.5"/>'
+  dot: '<circle cx="12" cy="12" r="3.5"/>',
+  cog: '<path d="M3 20.5 21 13"/><rect x="7" y="5" width="10" height="9" rx="2.5" transform="rotate(-22 12 9.5)"/><path d="m8.5 15.5.8 1.8M12.5 13.8l.8 1.8M16.5 12.2l.8 1.8"/>',
+  cable: '<path d="M3 5.5 21 3"/><path d="M12 4.3V8"/><rect x="6.5" y="8" width="11" height="10" rx="2.5"/><path d="M6.5 12.5h11"/>'
 };
 const I = (n, cls = '') => `<svg class="ic-svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n] || IP.dot}</svg>`;
 
@@ -176,7 +178,7 @@ const TYPES = {
   sight: { zh: '景点', ic: I('sight'), c: 'var(--t-sight)' }, food: { zh: '餐厅', ic: I('food'), c: 'var(--t-food)' }, cafe: { zh: '咖啡', ic: I('cafe'), c: 'var(--t-cafe)' },
   move: { zh: '交通', ic: I('train'), c: 'var(--t-move)' }, other: { zh: '其他', ic: I('pin'), c: 'var(--t-other)' }
 };
-const TK = { flight: { zh: '航班', ic: I('plane') }, train: { zh: '火车', ic: I('train') }, bus: { zh: '大巴', ic: I('bus') }, ferry: { zh: '轮渡', ic: I('ship') }, other: { zh: '其他', ic: I('ticket') } };
+const TK = { flight: { zh: '航班', ic: I('plane') }, train: { zh: '火车', ic: I('train') }, cog: { zh: '齿轮火车', ic: I('cog') }, cable: { zh: '缆车', ic: I('cable') }, bus: { zh: '大巴', ic: I('bus') }, ferry: { zh: '轮渡', ic: I('ship') }, other: { zh: '其他', ic: I('ticket') } };
 const stayOn = d => live('stays').find(s => s.from <= d && d < s.to);
 function dayItems(d) {
   const a = live('plans').filter(p => p.date === d).map(p => ({ k: 'plan', o: p, t: p.anytime ? '' : (p.start || '') }));
@@ -580,7 +582,7 @@ function openStay(s, pre = {}) {
 /* ---------- ticket form ---------- */
 function openTicket(t, pre = {}) {
   const isNew = !t; const F = t ? JSON.parse(JSON.stringify(t)) : Object.assign({ id: uid(), kind: 'flight', from: '', to: '', fromTerm: '', toTerm: '', date: ui.day || cfg().start, dep: '', arr: '', arrOffset: 0, carrier: '', number: '', seat: '', conf: '', who: [], booked: false, note: '' }, pre);
-  const ph = k => ({ flight: ['航空公司', '航班号（如 LH 721）'], train: ['铁路公司（如 DB、SBB）', '车次（如 ICE 123）'], bus: ['公司（如 FlixBus）', '班次'], ferry: ['公司', '班次'], other: ['公司', '编号'] }[k]);
+  const ph = k => ({ flight: ['航空公司', '航班号（如 LH 721）'], train: ['铁路公司（如 DB、SBB）', '车次（如 ICE 123）'], bus: ['公司（如 FlixBus）', '班次'], ferry: ['公司', '班次'], cog: ['铁路公司', '线路'], cable: ['缆车名称', '编号'], other: ['公司', '编号'] }[k]);
   const html = `<div class="chips" id="fKind">${Object.entries(TK).map(([k, v]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${F.kind === k}">${v.ic} ${v.zh}</button>`).join('')}</div>
   <div class="two"><label class="f"><span>出发地</span><input class="in" id="fFrom" value="${esc(F.from)}" placeholder="例如：Frankfurt Hbf"></label><label class="f"><span>目的地</span><input class="in" id="fTo" value="${esc(F.to)}"></label></div>
   <div class="two"><label class="f"><span>航站楼/站台（可选）</span><input class="in" id="fFT" value="${esc(F.fromTerm)}"></label><label class="f"><span>到达航站楼（可选）</span><input class="in" id="fTT" value="${esc(F.toTerm)}"></label></div>
