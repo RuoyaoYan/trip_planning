@@ -345,7 +345,9 @@ function renderPlan() { if (!ui.day || !days().includes(ui.day)) pickDefaultDay(
 /* ---------- render: ledger + summary ---------- */
 function renderLedger() {
   const ex = expenses(); let y = 0, eur = 0, chf = 0; for (const e of ex) { y += e.total / 100 * rateOf(e); if (e.cur === 'EUR') eur += e.total; else chf += e.total }
-  $('bigCny').textContent = fmtY(y); $('subs').innerHTML = `<span>${esc(fmt(eur, 'EUR'))}</span><span>${esc(fmt(chf, 'CHF'))}</span><span>${ex.length} 笔</span>`;
+  // 大字：总额折成欧元（瑞郎按账目汇率换算）；小字：人民币总额
+  const chfY = ex.reduce((t, e) => e.cur === 'CHF' ? t + e.total / 100 * rateOf(e) : t, 0), totE = eur + Math.round(chfY / (cfg().rates.EUR || 1) * 100);
+  $('bigCny').textContent = fmt(totE, 'EUR'); $('subs').innerHTML = `<span>${esc(fmtY(y))}</span>${chf ? `<span>含 ${esc(fmt(chf, 'CHF'))}</span>` : ''}<span>${ex.length} 笔</span>`;
   if (!ex.length) { $('list').innerHTML = '<div class="empty"><b>还没有账目</b>点下面「扫小票」或「记一笔」开始记账</div>'; return }
   const ds = {}; ex.forEach(e => (ds[e.date || ''] ??= []).push(e)); let h = '';
   for (const [d, arr] of Object.entries(ds)) { const dy = arr.reduce((s, e) => s + e.total / 100 * rateOf(e), 0);
